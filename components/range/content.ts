@@ -1,4 +1,5 @@
 import type {Pull} from '../../lib/range/data'
+import type {Language} from './routes'
 
 const summaries:Record<string,string>={
   'bytedance/deer-flow#9256':'用 Tab 把下一句建议填入草稿，发送前仍可编辑',
@@ -15,7 +16,25 @@ const summaries:Record<string,string>={
   'kubernetes/kubernetes#145270':'把 PodSpec.RuntimeClassName 迁移到声明式校验',
   'sgl-project/sglang#61863':'记录在 A2 上部署和调优 Qwen3.8-27B 的过程',
 }
-export const cleanPull=(p:Pull)=>summaries[p.repo+'#'+p.number]||p.title
+const english: Record<string, [string, string]> = {
+  'bytedance/deer-flow#9388': ['Redis Cluster', 'Support Redis Cluster in RedisStreamBridge'],
+  'bytedance/deer-flow#9256': ['Editable drafts', 'Press Tab to edit a suggested reply before sending it'],
+  'bytedance/deer-flow#9282': ['Follow-up prompts', 'Wait for settings to load before suggesting the next message'],
+  'bytedance/deer-flow#9216': ['Run retries', 'Return the saved result when a retry arrives after stream cleanup'],
+  'bytedance/deer-flow#9063': ['Sidebar status', 'Show chat and scheduled task status in the sidebar'],
+  'opensandbox-group/OpenSandbox#3859': ['Buffer reuse', 'Reuse reverse proxy buffers when streaming responses'],
+  'opensandbox-group/OpenSandbox#3818': ['Egress recovery', 'Recover interrupted pauses of Docker egress sidecars'],
+  'opensandbox-group/OpenSandbox#3817': ['Expiry retries', 'Retry sandbox expiration when a Docker lookup times out'],
+  'opensandbox-group/OpenSandbox#3776': ['Mount tests', 'Test shared OSSFS mount cleanup after a restart'],
+  'opensandbox-group/OpenSandbox#3826': ['Unmount errors', 'Continue Docker cleanup when the OSSFS unmount tool is missing or times out'],
+  'opensandbox-group/OpenSandbox#3713': ['Startup cleanup', 'Remove temporary execd containers when sandbox startup fails'],
+  'kubernetes/kubernetes#145270': ['Validation', 'Move PodSpec.RuntimeClassName to declarative validation'],
+  'sgl-project/sglang#61863': ['A2 deployment', 'Document how to deploy and tune Qwen3.8-27B on A2'],
+}
+export function cleanPull(p: Pull, lang: Language = 'zh') {
+  const id = p.repo + '#' + p.number
+  return (lang === 'en' ? english[id]?.[1] : summaries[id]) || p.title
+}
 // Short captions belong to known contributions only. Never use this map to choose which PRs to show.
 const captions: Record<string, string> = {
   'bytedance/deer-flow#9388': 'Redis 集群',
@@ -32,5 +51,8 @@ const captions: Record<string, string> = {
   'kubernetes/kubernetes#145270': '声明式校验',
   'sgl-project/sglang#61863': 'A2 部署与调优',
 }
-export const pullCaption = (p: Pull) => captions[p.repo + '#' + p.number] || p.title
+export function pullCaption(p: Pull, lang: Language = 'zh') {
+  const id = p.repo + '#' + p.number
+  return (lang === 'en' ? english[id]?.[0] : captions[id]) || p.title
+}
 export const matchText=(query:string,...words:string[])=>query.toLowerCase().trim().split(/\s+/).every(q=>words.join(' ').toLowerCase().includes(q))

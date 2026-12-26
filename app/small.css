@@ -63,6 +63,10 @@
 @media (max-width: 590px) {
   nav { gap: clamp(11px, 4vw, 22px); }
   .toolbar { gap: 6px; }
+  nav .full-label { display: none; }
+  nav .short-label { display: inline; }
+  .language-toggle { padding: 0 5px; min-width: 34px; font-size: 14px; }
+  :lang(en) .pr-group { grid-template-columns: 72px minmax(0, 1fr); }
   .entry { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .logo-area { justify-content: flex-start; min-height: auto; padding: 4px 0; }
   .project-pictures { gap: 9px; grid-template-columns: 1fr 1fr; }
@@ -102,7 +106,13 @@
   .repo-filter { flex: 1; height: 42px; }
   .found { font-size: 13px; }
 }
+@media (max-width: 359px) {
+  .language-toggle .full-label { display: none; }
+  .language-toggle .short-label { display: inline; }
+}
 @media (max-width: 355px) {
+  nav { gap: 9px; }
+  nav a { font-size: 13px; }
   .categories { column-gap: 11px; }
   .categories button { font-size: 13px; }
   .section-heading { font-size: 19px; }

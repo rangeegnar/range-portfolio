@@ -92,6 +92,17 @@ nav a[aria-current] { color: var(--link); font-weight: 600; box-shadow: inset 0 
 nav a:hover { color: var(--link); }
 nav a:focus-visible { outline-offset: -2px; }
 .utilities { display: flex; align-items: center; flex: none; margin-right: -8px; }
+.language-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 42px; min-height: 40px; padding: 0 10px; color: var(--ink);
+  font-size: 16px; line-height: 1; text-decoration: none;
+}
+.language-toggle:hover { color: var(--link); text-decoration: underline; }
+.short-label { display: none; }
+nav a, .language-toggle { white-space: nowrap; }
+:lang(en) .affiliation a { align-items: flex-start; line-height: 1.35; }
+:lang(en) .affiliation .ecnu { margin-top: .06em; }
+:lang(en) .pr-group { grid-template-columns: 80px minmax(0, 1fr); }
 .theme-toggle {
   color: var(--ink); display: inline-grid; place-items: center; width: 40px; height: 40px;
   border-radius: 50%;

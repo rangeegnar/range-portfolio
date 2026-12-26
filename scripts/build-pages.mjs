@@ -15,7 +15,8 @@ const {createElement} = await import('react')
 const {renderToString} = await import('react-dom/server')
 const {Site} = await import('../components/range/site.tsx')
 const {themeScript} = await import('../components/range/theme.ts')
-const {pages} = await import('../components/range/publication.tsx')
+const {pages, pageNames, pageTitle, description, langTag, languages, localPath, localizedRoute} =
+  await import('../components/range/routes.ts')
 const seed = JSON.parse(await readFile(path.join(root, 'lib/range/seed.json'), 'utf8'))
 const output = await build({
   absWorkingDir: root, entryPoints: ['scripts/pages-client.tsx'],
@@ -40,23 +41,26 @@ await writeFile(path.join(out,style),css)
 for (const dir of ['images','licenses']) {
   await cp(path.join(root,'public',dir),path.join(out,dir),{recursive:true})
 }
-for (const [key, [route,label]] of Object.entries(pages)) {
-  const title = key === 'home' ? 'Range · 智能体运行时与沙箱' : label + ' · Range'
-  const html = renderToString(createElement(Site, {page:key,initial:seed}))
+for (const lang of languages) for (const key of pageNames) {
+  const {path: pathname} = pages[key]
+  const route = localizedRoute(pathname,lang)
+  const title = pageTitle(key,lang)
+  const html = renderToString(createElement(Site, {page:key,lang,initial:seed}))
   const dir = path.join(out, route.slice(1))
   await mkdir(dir,{recursive:true})
   await writeFile(path.join(dir,'index.html'), [
-    '<!doctype html><html lang="zh-CN"><head>',
+    '<!doctype html><html lang="' + langTag(lang) + '"><head>',
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
     '<script>' + themeScript + '</script>',
     '<title>' + title + '</title>',
-    '<meta name="description" content="Range（@rangeegnar）的开源贡献、个人项目与技术笔记。">',
+    '<meta name="description" content="' + description[lang] + '">',
+    ...languages.map(l => '<link rel="alternate" hreflang="' + langTag(l) + '" href="' + localPath(pathname,l) + '">'),
     '<link rel="icon" href="' + base + '/images/profile.jpg">',
     '<link rel="stylesheet" href="' + base + '/' + style + '">',
     '<script defer src="' + base + '/' + script + '"></script>',
     '</head><body><div id="portfolio" data-page="' + key + '">' + html + '</div></body></html>',
   ].join('\n'))
-  console.log(base + route + (route==='/'?'':'/'), title)
+  console.log(localPath(pathname,lang), title)
 }
 // Keep the generated directory deterministic on repeated local builds.
 for (const file of await readdir(out)) {

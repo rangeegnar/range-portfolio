@@ -1,5 +1,6 @@
 import revisions from '../../lib/range/revisions.json'
 import type {Note} from '../../lib/range/data'
+import type {Language} from './routes'
 
 // The annotation and date belong to this specific public blob. Never reuse them for an edited file.
 const descriptions: Record<string, string> = {
@@ -28,13 +29,64 @@ const descriptions: Record<string, string> = {
   'MIT-65840/paper/translate/vm-ft.md': '借助确定性重放同步主备虚拟机，让备用机器能在故障后接手运行。',
   'MIT-65840/paper/translate/zookeeper.md': '从接口和一致性保证出发，理解分布式应用怎样用 ZooKeeper 协调多个进程。',
 }
+const english: Record<string, [string, string]> = {
+  'deerflow/deerflow系统架构.md': [
+    'How DeerFlow works', 'Follow one request through the gateway, backend services and agent runtime.'],
+  'opensandbox/Opensandbox 架构.md': [
+    'OpenSandbox architecture', 'Which requests go through the control plane and which use the data plane, from sandbox creation to the first command?'],
+  'MIT-65840/MapReduce.md': [
+    'MapReduce on a cluster', 'How the map and reduce phases run and how the coordinator keeps track of each task.'],
+  'k8s/use.md': ['Kubernetes components', 'The core components of a Kubernetes cluster and what each one does.'],
+  'RSI/study.md': [
+    'AHE: evolving a coding agent’s harness', 'How can observations from real runs guide changes to the harness for different models?'],
+  'opensandbox/opensandbox 链路.md': [
+    'Tracing calls to a Docker container', 'How OpenSandbox handles creation, lookup and command execution in Docker.'],
+  'deerflow/Linux Docker 部署 DeerFlow 和 OpenSandbox.md': [
+    'Running DeerFlow, OpenSandbox and WeKnora with Docker', 'Set up one Linux host and connect the agent, sandbox and knowledge base.'],
+  'deerflow/分布式部署教程.md': [
+    'Preparing a distributed DeerFlow deployment', 'Create a virtual machine, install Ubuntu and set up networking and remote access.'],
+  'opensandbox/Firecracker.md': [
+    'Firecracker architecture', 'How the host, guest and KVM work together to keep a microVM lightweight.'],
+  'opensandbox/docker.md': [
+    'Docker architecture', 'What the Docker CLI does between receiving a command and sending a request to the engine.'],
+  'opensandbox/k8s.md': [
+    'Kubernetes architecture', 'Trace resource operations and the List/Watch mechanism from kube-apiserver.'],
+  'opensandbox/opendsandbox-use.md': [
+    'Using the OpenSandbox Python SDK', 'Configure the server and start a sandbox from Python.'],
+  'opensandbox/opensandbox 文件目录.md': [
+    'A guide to the OpenSandbox source tree', 'Where to look for API handlers, middleware and service logic.'],
+  'MIT-65840/READ.md': [
+    'MIT 6.5840: the first lecture and labs', 'Abstraction, scalability, availability and consistency in distributed systems.'],
+  'k8s/bug.md': [
+    'Debugging SSH failures on worker VMs', 'Two nodes became unreachable at once. I checked the interface addresses, restarted networking and renewed the IP leases.'],
+  'MIT-65840/paper/translate/atomicity-ch9.md': [
+    'Atomicity and distributed commit', 'From serializability and two-phase locking to committing a transaction across multiple nodes.'],
+  'MIT-65840/paper/translate/aurora.md': [
+    'Design choices in Amazon Aurora', 'How Aurora balances write throughput and durability in distributed storage.'],
+  'MIT-65840/paper/translate/craq.md': [
+    'CRAQ: chain replication for read-heavy workloads', 'How multiple replicas can serve reads while preserving consistency.'],
+  'MIT-65840/paper/translate/gfs.md': [
+    'The Google File System', 'How GFS organizes data and replicas for large files, sequential I/O and frequent machine failures.'],
+  'MIT-65840/paper/translate/mapreduce.md': [
+    'MapReduce: data processing at scale', 'Two functions describe the computation. The runtime handles scheduling and failure recovery.'],
+  'MIT-65840/paper/translate/raft-extended.md': [
+    'Raft: a consensus algorithm in three parts', 'How Raft separates leader election, log replication and safety.'],
+  'MIT-65840/paper/translate/thekkath-frangipani.md': [
+    'Frangipani: a scalable distributed file system', 'How file servers share storage and coordinate concurrent access.'],
+  'MIT-65840/paper/translate/vm-ft.md': [
+    'Building a fault-tolerant virtual machine', 'How deterministic replay keeps a backup VM ready to take over after a failure.'],
+  'MIT-65840/paper/translate/zookeeper.md': [
+    'ZooKeeper: coordination at scale', 'How distributed applications use ZooKeeper to coordinate processes and what consistency it guarantees.'],
+}
 const known: Record<string, {sha: string; day: string}> = revisions
-export function indexNote(item: Note) {
+export function indexNote(item: Note, lang: Language = 'zh') {
   const current = known[item.path]
   const verified = !!current && current.sha === item.sha
+  const translated = lang === 'en' && verified ? english[item.path] : undefined
   return {
     ...item,
+    title: translated?.[0] ?? item.title,
     day: verified ? current.day : '',
-    description: verified ? descriptions[item.path] || '' : '',
+    description: verified ? (lang === 'en' ? translated?.[1] : descriptions[item.path]) || '' : '',
   }
 }

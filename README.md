@@ -1,6 +1,6 @@
 # Range 的个人网站
 
-[访问网站](https://rangeegnar.github.io/range-portfolio/) · [项目](https://rangeegnar.github.io/range-portfolio/projects/) · [开源贡献](https://rangeegnar.github.io/range-portfolio/contributions/) · [技术笔记](https://rangeegnar.github.io/range-portfolio/notes/)
+[访问网站](https://rangeegnar.github.io/range-portfolio/) · [English](https://rangeegnar.github.io/range-portfolio/en/) · [项目](https://rangeegnar.github.io/range-portfolio/projects/) · [开源贡献](https://rangeegnar.github.io/range-portfolio/contributions/) · [技术笔记](https://rangeegnar.github.io/range-portfolio/notes/)
 
 记录我在 DeerFlow、OpenSandbox 等项目里的开源贡献，以及自己做的开发工具和[技术笔记](https://github.com/rangeegnar/range-study)。
 
@@ -21,6 +21,7 @@ npm run preview:local
 
 ## 内容与更新
 
+- **语言与外观**：右上角在中文与 English 之间切换，页面地址中的 `/en/` 可以直接分享。两种语言使用相同的 GitHub 数据和来源链接。未收录的新内容保留 GitHub 原文。日夜模式初次跟随系统，手动选择保存在浏览器里。
 - **项目**：先列开源贡献，再列个人项目。[WeKnora Knowledge Suite](https://github.com/deer-flow/deerflow-extension-knowledge-suite) 是我开发维护的个人项目，代码托管在 DeerFlow 组织下，个人镜像不重复展示。
 - **开源贡献**：按上游仓库、状态和关键词检索，可直接输入 PR 编号。只展示进行中（含草稿）和已合并的记录。关闭未合并的 PR 不进入页面、筛选、计数或接口响应；重新打开后会随下次同步恢复。
 - **技术笔记**：目录仅来自 [range-study](https://github.com/rangeegnar/range-study)，原文在 GitHub 阅读。
@@ -29,7 +30,7 @@ GitHub Pages 先显示构建时的公开快照。首次访问时，浏览器匿�
 
 ## GitHub Pages 发布
 
-在 `main` 分支安装依赖后运行 `npm run build:pages`。生成的 `pages-dist/` 对应网站的 `/range-portfolio/` 路径，包含四个页面、静态资源和 `.nojekyll`。
+在 `main` 分支安装依赖后运行 `npm run build:pages`。生成的 `pages-dist/` 对应网站的 `/range-portfolio/` 路径，包含四个页面各自的中英文 HTML、静态资源和 `.nojekyll`。
 
 模板或样式变更后，把该目录的**内容**同步到独立的 `gh-pages` 分支根目录并提交推送。只发布生成文件，不上传本地配置或凭据。GitHub Pages 使用该分支的 `/ (root)` 目录。公开的项目、PR 状态和笔记目录更新无需重新部署。
 

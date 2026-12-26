@@ -1,4 +1,6 @@
 import type { VisiblePull as Pull } from '../../lib/range/visibility'
+import type { Language } from './routes'
+import { useLocale } from './locale'
 
 // Original paths from @primer/octicons 19.44.0, MIT. See public/licenses/octicons.txt.
 const paths = {
@@ -19,6 +21,7 @@ export function Icon({name}: {name: IconName}) {
 }
 
 export const pullLabels = {merged: '已合并', open: '进行中', draft: '草稿'} as const
+export const englishLabels = {merged: 'Merged', open: 'Open', draft: 'Draft'} as const
 type State = keyof typeof pullLabels
 const symbols: Record<State, IconName> = {
   merged: 'git-merge',
@@ -28,7 +31,7 @@ const symbols: Record<State, IconName> = {
 export function stateOf(p: Pull): State {
   return p.status === 'open' && p.draft ? 'draft' : p.status
 }
-export const status = (p: Pull) => pullLabels[stateOf(p)]
+export const status = (p: Pull, lang: Language = 'zh') => (lang === 'en' ? englishLabels : pullLabels)[stateOf(p)]
 
 export function StateIcon({state}: {state: State}) {
   return <span className="state-icon" data-state={state} aria-hidden="true">
@@ -37,8 +40,9 @@ export function StateIcon({state}: {state: State}) {
 }
 
 export function PullStatus({pull}: {pull: Pull}) {
+  const {lang} = useLocale()
   const state = stateOf(pull)
   return <span className="pull-status" data-state={state}>
-    <StateIcon state={state}/>{pullLabels[state]}
+    <StateIcon state={state}/>{status(pull,lang)}
   </span>
 }
