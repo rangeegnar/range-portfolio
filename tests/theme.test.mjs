@@ -37,3 +37,21 @@ test('before paint: valid choices override OS, invalid or blocked storage falls 
     assert.equal(root.dataset.theme,expected)
   }
 })
+
+test('both color palettes keep the seal accent, GitHub states and input outlines legible',()=>{
+  const css = readFileSync(new URL('../app/globals.css', import.meta.url),'utf8')
+  function luminance(hex){
+    const linear = hex.match(/[\da-f]{2}/gi).map(v=>parseInt(v,16)/255)
+      .map(c=>c<=0.04045 ? c/12.92 : ((c+0.055)/1.055)**2.4)
+    return linear[0]*0.2126 + linear[1]*0.7152 + linear[2]*0.0722
+  }
+  for (const selector of [':root {', ':root[data-theme="dark"] {']) {
+    const block = css.split(selector)[1].split('}')[0]
+    const palette = Object.fromEntries(Array.from(block.matchAll(/--([a-z-]+): (#[\da-f]{6});/gi),m=>[m[1],m[2]]))
+    if(selector === ':root {') assert.equal(palette.link, '#9b2034')
+    for (const key of ['ink','title','headline','muted','link','open','merged','control']){
+      const [low,high] = [palette.paper,palette[key]].map(luminance).sort((a,b)=>a-b)
+      assert.ok((high+0.05)/(low+0.05)>=(key==='control'?3:4.5),selector+' '+key)
+    }
+  }
+})

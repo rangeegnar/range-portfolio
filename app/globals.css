@@ -13,7 +13,7 @@
   --selection: #f3cfd5;
   --line: #e1dbd7;
   --line-soft: #ece7e3;
-  --control: #c7bebb;
+  --control: #958884;
   --merged: #7642bf;
   --open: #157338;
   --headline: #841d32;
@@ -36,7 +36,7 @@
   --selection: #713742;
   --line: #484141;
   --line-soft: #373232;
-  --control: #716764;
+  --control: #807371;
   --merged: #c2a4ff;
   --open: #81d5a0;
 }
@@ -71,6 +71,7 @@ a {
   text-decoration-thickness: 1px;
 }
 a:hover { color: var(--hover); text-decoration-color: currentColor; }
+:where(button,a,input,select) { -webkit-tap-highlight-color: rgb(155 32 52 / 15%); }
 :where(a, button, select, input, summary):focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 :where(main, [id]) { scroll-margin-top: calc(var(--bar) + 15px); }
 img { display: block; max-width: 100%; height: auto; }

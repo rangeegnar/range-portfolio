@@ -14,7 +14,7 @@ process.env.NEXT_PUBLIC_PAGES_BASE = base
 const {createElement} = await import('react')
 const {renderToString} = await import('react-dom/server')
 const {Site} = await import('../components/range/site.tsx')
-const {themeScript} = await import('../components/range/theme.ts')
+const {noScriptStyle,themeScript} = await import('../components/range/theme.ts')
 const {pages, pageNames, pageTitle, description, langTag, languages, localPath, localizedRoute} =
   await import('../components/range/routes.ts')
 const seed = JSON.parse(await readFile(path.join(root, 'lib/range/seed.json'), 'utf8'))
@@ -28,7 +28,7 @@ const output = await build({
   legalComments: 'eof',
 })
 const js = output.outputFiles[0].contents
-const css = (await Promise.all(['globals','archive','small'].map(
+const css = (await Promise.all(['globals','archive','small','gallery','print'].map(
   file => readFile(path.join(root,'app', file + '.css'), 'utf8')
 ))).join('\n')
 const name = (blob, extension) => 'range-' + createHash('sha256').update(blob).digest('hex').slice(0,12) + '.' + extension
@@ -52,6 +52,7 @@ for (const lang of languages) for (const key of pageNames) {
     '<!doctype html><html lang="' + langTag(lang) + '"><head>',
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
     '<script>' + themeScript + '</script>',
+    '<noscript><style>' + noScriptStyle + '</style></noscript>',
     '<title>' + title + '</title>',
     '<meta name="description" content="' + description[lang] + '">',
     ...languages.map(l => '<link rel="alternate" hreflang="' + langTag(l) + '" href="' + localPath(pathname,l) + '">'),

@@ -1,5 +1,6 @@
 export type Theme = 'light' | 'dark'
 export const themeKey = 'rangeegnar:range-portfolio:theme'
+export const noScriptStyle = '.tools,.categories,.theme-toggle,.expand{display:none!important}'
 const query = '(prefers-color-scheme: dark)'
 const eventName = 'range:theme'
 

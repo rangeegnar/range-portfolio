@@ -1,7 +1,8 @@
 import type {Project} from '../../lib/range/data'
 import {useLocale} from './locale'
 import {Heading, Out, RepoLink} from './elements'
-import {Picture} from './picture'
+import {Preview} from './gallery'
+import {photos} from './photos'
 
 const registry = 'https://github.com/deer-flow/deer-flow-registry/blob/main/catalog/extensions/knowledge-suite.json'
 const release = 'https://pypi.org/project/deerflow-extension-knowledge-suite/0.1.0/'
@@ -9,7 +10,6 @@ const host = 'https://github.com/bytedance/deer-flow/issues/9155#issuecomment-77
 
 export function KnowledgeFeature({project}: {project: Project}) {
   const {t, href} = useLocale()
-  const image = '/images/15-wiki-graph-overview.jpg'
   return <section className="paper-section">
     <Heading id="personal-projects" more={{path:'/projects#personal-projects', label:t('全部项目','All projects')}}>
       {t('个人项目','Personal projects')}
@@ -28,9 +28,7 @@ export function KnowledgeFeature({project}: {project: Project}) {
         </div>
       </div>
       <figure className="live-figure">
-        <Out href={image}>
-          <Picture src={image} alt={t('知识中心的 Wiki 关系图，连线表示页面引用','The wiki graph connects pages that cite each other')} width={1707} height={876}/>
-        </Out>
+        <Preview photo="wiki"/>
       </figure>
     </div>
   </section>
@@ -40,12 +38,8 @@ function Suite({item}: {item: Project}) {
   const {t} = useLocale()
   return <article className="entry featured-project" data-project={item.key} id="knowledge">
     <div className="media project-pictures">
-      <Out className="project-picture" href="/images/01-library-overview.jpg">
-        <Picture src="/images/01-library-overview.jpg" alt={t('知识中心里的知识库列表','Knowledge bases in the library')} width={1451} height={876}/>
-      </Out>
-      <Out className="project-picture" href="/images/10-parse-timeline.jpg">
-        <Picture src="/images/10-parse-timeline.jpg" alt={t('文档处理时间线','Document processing timeline')} width={1707} height={876}/>
-      </Out>
+      <Preview photo="library"/>
+      <Preview photo="timeline"/>
     </div>
     <div className="entry-text">
       <h3>WeKnora Knowledge Suite</h3>
@@ -66,7 +60,7 @@ function Suite({item}: {item: Project}) {
         <Out href={release}>PyPI 0.1.0</Out>
         <Out href={host}>{t('托管讨论','Hosting discussion')}</Out>
         <Out href={registry}>{t('维护者记录','Maintainers')}</Out>
-        <Out href="/images/18-chat-retrieval.jpg">{t('检索示例','Example query')}</Out>
+        <Preview photo="retrieval">{t('检索示例','Example query')}</Preview>
       </div>
     </div>
   </article>
@@ -92,7 +86,7 @@ function useDetails(item: Project) {
         'Four tools for tracing calls, drawing diagrams, translating technical writing and finding issues to work on. The SSE example tracks how events reach the client through the gateway.'),
       links: [
         [t('调用树原文','Call tree'), code + 'skills/write-call-chain/references/gateway-sse.md'],
-        [t('流程图示例','Flowchart'), '/images/gateway-sse.png'],
+        [t('流程图示例','Flowchart'), photos.flowchart.src],
         [t('示例源码','Example source'), code + 'skills/draw-call-chain/assets/gateway-sse-example.html'],
       ],
     }
@@ -132,7 +126,9 @@ export function Software({item}: {item: Project}) {
       <p>{details.text}{details.example && <> <code>{details.example}</code>{t('。','.')}</>}</p>
       <div className="references">
         <RepoLink href={item.url}>{t('项目仓库','Repository')}</RepoLink>
-        {details.links?.map(([label,url]) => <Out key={url} href={url}>{label}</Out>)}
+        {details.links?.map(([label,url]) => url === photos.flowchart.src
+          ? <Preview key={url} photo="flowchart">{label}</Preview>
+          : <Out key={url} href={url}>{label}</Out>)}
       </div>
     </div>
   </article>

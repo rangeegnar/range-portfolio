@@ -4,7 +4,10 @@
 
 记录我在 DeerFlow、OpenSandbox 等项目里的开源贡献，以及自己做的开发工具和[技术笔记](https://github.com/rangeegnar/range-study)。
 
-![个人网站首页预览](docs/preview.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
+  <img alt="个人网站首页预览" src="docs/preview.png">
+</picture>
 
 ## 本地运行
 
@@ -26,6 +29,7 @@ npm run preview:local
 - **开源贡献**：按上游仓库、状态和关键词检索，可直接输入 PR 编号。只展示进行中（含草稿）和已合并的记录。关闭未合并的 PR 不进入页面、筛选、计数或接口响应；重新打开后会随下次同步恢复。
 - **技术笔记**：目录仅来自 [range-study](https://github.com/rangeegnar/range-study)，原文在 GitHub 阅读。
 - **检索**：点击项目旁的“进行中”或“已合并”可以查看[对应仓库的贡献](https://rangeegnar.github.io/range-portfolio/contributions/?repo=bytedance%2Fdeer-flow&state=open)。搜索支持中英文和 PR 编号，筛选条件会留在网址中，切换语言、刷新及分享时保留。清空输入框可按 Esc。
+- **阅读**：点击 WeKnora 截图可以放大、用左右键或滑动切换，用 Esc 关闭。Great Skills 的调用链示例也可以原尺寸查看。打印时自动使用浅底、隐藏导航和筛选控件。
 
 GitHub Pages 先显示构建时的公开快照。首次访问时，浏览器匿名请求 GitHub；三个栏目各自在该浏览器中缓存一小时，四个页面共用。再次打开页面时只更新到期的栏目，不在后台轮询。遇到限流或网络故障时保留上次结果，等重试时间到了再由访问触发。禁用本地存储后仍能浏览，但不能跨页面复用缓存。Next.js 版改由服务端共享一小时缓存。
 
