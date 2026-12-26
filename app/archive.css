@@ -1,7 +1,7 @@
 .tools { display: flex; gap: 14px; margin-top: 22px; }
 .search-field, .repo-filter {
-  display: flex; align-items: center; height: 48px; border: 1px solid var(--line);
-  background: white; border-radius: 4px; font-weight: 400;
+  display: flex; align-items: center; height: 48px; border: 1px solid var(--control);
+  background: var(--panel); border-radius: 4px; font-weight: 400;
 }
 .search-field { flex: 1; gap: 10px; padding: 0 13px; color: var(--muted); min-width: 0; }
 .search-field svg { flex: none; }
@@ -10,7 +10,9 @@
   outline: none; border: 0; padding: 0; background: transparent;
   color: var(--ink); font-size: 16px; line-height: 1.5;
 }
-.search-field input::placeholder { color: #697586; opacity: 1; }
+.search-field input::placeholder { color: var(--muted); opacity: 1; }
+.search-field input { caret-color: var(--link); }
+.repo-filter option { background: var(--panel); color: var(--ink); }
 .search-field:focus-within, .repo-filter:focus-within { border-color: var(--link); outline: 1px solid var(--link); }
 .repo-filter { position: relative; width: 190px; font-size: 16px; color: var(--ink); }
 .repo-filter select {

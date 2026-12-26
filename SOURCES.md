@@ -20,5 +20,6 @@
 
 - 华东师范大学校徽使用[学校标识页](https://www.ecnu.edu.cn/wzcd/xxgk/xxbs.htm)中[常用校标 PNG 素材](https://www.ecnu.edu.cn/fj/cyxbpng.rar)的标志形态 C。保留原构图与颜色，等比例缩小为 205 × 205 像素的透明 PNG，用作个人资料中学校官网链接的图标。
 - GitHub 标识、书本、合并、打开及草稿图标来自 [GitHub Primer Octicons](https://primer.style/octicons/)，使用 [@primer/octicons 19.44.0](https://registry.npmjs.org/@primer/octicons/-/octicons-19.44.0.tgz) 的原始 SVG 路径。仓库含 MIT 许可：public/licenses/octicons.txt。GitHub 标志仅用于 GitHub 个人主页和仓库链接。
-- 搜索与下拉图标使用 [Lucide](https://lucide.dev/)，许可文件见 public/licenses/lucide.txt。
+- 网页强调色 `#9b2034` 取自仓库内校徽 PNG 的主要不透明色，深色页面用明度更高的同色系。这是个人页面配色，不是学校的 VI 规范。
+- 搜索、下拉与日夜切换图标使用 [Lucide](https://lucide.dev/)，许可文件见 public/licenses/lucide.txt。
 - 正文、标题和导航优先使用系统 Times New Roman；没有安装该字体时按 Times、Liberation Serif 等顺序回退。中文使用 Noto Serif SC、思源宋体、宋体等系统字体。只声明 CSS 字体系列，不分发商业字体文件。

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import {themeScript} from '../components/range/theme'
 import './globals.css'
 import './archive.css'
 import './small.css'
@@ -9,5 +10,8 @@ export const metadata: Metadata = {
   icons: {icon: '/images/profile.jpg'},
 }
 export default function RootLayout({children}: {children: React.ReactNode}) {
-  return <html lang="zh-CN"><body>{children}</body></html>
+  return <html lang="zh-CN" suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{__html: themeScript}}/></head>
+    <body>{children}</body>
+  </html>
 }

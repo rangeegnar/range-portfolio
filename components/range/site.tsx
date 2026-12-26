@@ -8,16 +8,20 @@ import { notebook, publicPulls, profile, sources, username } from '../../lib/ran
 import type { Snapshot } from '../../lib/range/sync'
 import { visibleSnapshot } from '../../lib/range/visibility'
 import { Icon } from './icons'
+import { ThemeSwitch } from './theme-switch'
 import { Home, Out, pages, Projects, type PageName } from './publication'
 import { Contributions, Notes, NoteSample } from './archive'
 
 function Header({page}: {page: PageName}) {
   return <header>
     <a className="skip" href="#main">跳到正文</a>
-    <nav aria-label="站内导航">
-      {(Object.keys(pages) as PageName[]).map(key =>
-        <a key={key} href={sitePath(pages[key][0])} aria-current={key === page ? 'page' : undefined}>{pages[key][1]}</a>)}
-    </nav>
+    <div className="toolbar">
+      <nav aria-label="站内导航">
+        {(Object.keys(pages) as PageName[]).map(key =>
+          <a key={key} href={sitePath(pages[key][0])} aria-current={key === page ? 'page' : undefined}>{pages[key][1]}</a>)}
+      </nav>
+      <div className="utilities"><ThemeSwitch/></div>
+    </div>
   </header>
 }
 

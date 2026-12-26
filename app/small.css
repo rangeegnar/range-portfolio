@@ -24,7 +24,7 @@
   .categories { column-gap: 14px; }
 }
 @media (max-width: 760px) {
-  :root { --gutter: 16px; --bar: 49px; }
+  :root { --gutter: 16px; --bar: 52px; }
   html { scrollbar-gutter: auto; }
   nav { gap: 24px; }
   nav a { font-size: 14px; }
@@ -61,7 +61,8 @@
   .references { column-gap: 14px; }
 }
 @media (max-width: 590px) {
-  nav { justify-content: space-between; gap: 8px; }
+  nav { gap: clamp(11px, 4vw, 22px); }
+  .toolbar { gap: 6px; }
   .entry { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .logo-area { justify-content: flex-start; min-height: auto; padding: 4px 0; }
   .project-pictures { gap: 9px; grid-template-columns: 1fr 1fr; }

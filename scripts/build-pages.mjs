@@ -14,6 +14,7 @@ process.env.NEXT_PUBLIC_PAGES_BASE = base
 const {createElement} = await import('react')
 const {renderToString} = await import('react-dom/server')
 const {Site} = await import('../components/range/site.tsx')
+const {themeScript} = await import('../components/range/theme.ts')
 const {pages} = await import('../components/range/publication.tsx')
 const seed = JSON.parse(await readFile(path.join(root, 'lib/range/seed.json'), 'utf8'))
 const output = await build({
@@ -47,6 +48,7 @@ for (const [key, [route,label]] of Object.entries(pages)) {
   await writeFile(path.join(dir,'index.html'), [
     '<!doctype html><html lang="zh-CN"><head>',
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<script>' + themeScript + '</script>',
     '<title>' + title + '</title>',
     '<meta name="description" content="Range（@rangeegnar）的开源贡献、个人项目与技术笔记。">',
     '<link rel="icon" href="' + base + '/images/profile.jpg">',
