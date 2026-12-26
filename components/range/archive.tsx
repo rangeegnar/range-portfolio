@@ -5,7 +5,8 @@ import type { Note } from '../../lib/range/data'
 import type { VisiblePull as Pull } from '../../lib/range/visibility'
 import { cleanPull, matchText } from './content'
 import { indexNote } from './note-index'
-import { Heading, repoName } from './publication'
+import { repoName } from './publication'
+import { Heading } from './elements'
 import { PullStatus, StateIcon, pullLabels, englishLabels, status } from './icons'
 
 function Find({id, query, change, hint}: {
@@ -43,13 +44,14 @@ function NoteRow({row, sample = false}: {row: ReturnType<typeof indexNote>; samp
 }
 
 export function NoteSample({items}: {items: Note[]}) {
-  const {lang, t, href} = useLocale()
+  const {lang, t} = useLocale()
   if (!items.length) return null
   // The index puts selected study notes before translations. Missing notes drop out rather than leaving old links.
   return <section className="paper-section note-sample">
-    <Heading>{t('技术笔记','Technical notes')}</Heading>
+    <Heading more={{path:'/notes', label:t('全部 ' + items.length + ' 篇','All ' + items.length + (items.length === 1 ? ' note' : ' notes'))}}>
+      {t('技术笔记','Technical notes')}
+    </Heading>
     {items.slice(0, 3).map(item => <NoteRow key={item.path} row={indexNote(item,lang)} sample/>)}
-    <p className="more"><a href={href('/notes')}>{t('查看全部 ' + items.length + ' 篇笔记和译文','All ' + items.length + ' notes and translations')} →</a></p>
   </section>
 }
 

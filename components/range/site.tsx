@@ -11,7 +11,8 @@ import type { Snapshot } from '../../lib/range/sync'
 import { visibleSnapshot } from '../../lib/range/visibility'
 import { Icon } from './icons'
 import { ThemeSwitch } from './theme-switch'
-import { Home, Out, Projects } from './publication'
+import { Home, Projects } from './publication'
+import { Out } from './elements'
 import { Contributions, Notes, NoteSample } from './archive'
 
 function Header({page}: {page: PageName}) {
