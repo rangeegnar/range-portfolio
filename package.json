@@ -11,10 +11,11 @@
     "dev": "next dev",
     "preview:local": "next dev --hostname 127.0.0.1 --port 4326",
     "build": "next build",
+    "build:pages": "node --import tsx scripts/build-pages.mjs",
     "start": "next start",
     "test": "node --import tsx --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit --pretty false",
-    "lint": "eslint app components lib tests"
+    "lint": "eslint app components lib scripts tests"
   },
   "dependencies": {
     "lucide-react": "1.31.0",
@@ -26,6 +27,7 @@
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.2",
     "eslint": "9.39.4",
     "eslint-config-next": "16.3.4",
     "tsx": "4.22.1",

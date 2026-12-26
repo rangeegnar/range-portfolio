@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { sitePath } from './paths'
 import { ChevronDown, Search } from 'lucide-react'
 import type { Note } from '../../lib/range/data'
 import type { VisiblePull as Pull } from '../../lib/range/visibility'
@@ -44,7 +45,7 @@ export function NoteSample({items}: {items: Note[]}) {
   return <section className="paper-section note-sample">
     <Heading>技术笔记</Heading>
     {items.slice(0, 3).map(item => <NoteRow key={item.path} row={indexNote(item)} sample/>)}
-    <p className="more"><a href="/notes">查看全部 {items.length} 篇笔记和译文 →</a></p>
+    <p className="more"><a href={sitePath('/notes')}>查看全部 {items.length} 篇笔记和译文 →</a></p>
   </section>
 }
 

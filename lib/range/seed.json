@@ -7,7 +7,7 @@
         "repo": "deer-flow/deerflow-extension-knowledge-suite",
         "url": "https://github.com/deer-flow/deerflow-extension-knowledge-suite",
         "description": "WeKnora Knowledge Suite for DeerFlow",
-        "language": "",
+        "language": "JavaScript",
         "archived": false
       },
       {
@@ -24,7 +24,7 @@
         "name": "Great-skills",
         "repo": "rangeegnar/Great-skills",
         "url": "https://github.com/rangeegnar/Great-skills",
-        "description": "",
+        "description": "从源码追踪调用链，生成中文调用树、编号流程笔记和 HTML / SVG 流程图。",
         "language": "HTML",
         "archived": false
       },
@@ -45,9 +45,18 @@
         "description": "",
         "language": "Java",
         "archived": false
+      },
+      {
+        "key": "range-portfolio",
+        "name": "range-portfolio",
+        "repo": "rangeegnar/range-portfolio",
+        "url": "https://github.com/rangeegnar/range-portfolio",
+        "description": "Range 的个人网站：开源贡献、个人项目与技术笔记",
+        "language": "TypeScript",
+        "archived": false
       }
     ],
-    "checkedAt": 1798286919426,
+    "checkedAt": 1798302032780,
     "retryAt": 0,
     "warning": null
   },
@@ -60,6 +69,15 @@
         "status": "open",
         "draft": false,
         "title": "[Doc] [NPU] meetup: Record Qwen3.8-27B deployment and tuning on A2",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3859",
+        "repo": "opensandbox-group/OpenSandbox",
+        "number": 3859,
+        "status": "merged",
+        "draft": false,
+        "title": "perf(execd): reuse reverse-proxy response buffers for streamed requests",
         "date": "2026-12-26"
       },
       {
@@ -87,15 +105,6 @@
         "status": "open",
         "draft": false,
         "title": "feat(runtime): support Redis Cluster in RedisStreamBridge",
-        "date": "2026-12-23"
-      },
-      {
-        "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3859",
-        "repo": "opensandbox-group/OpenSandbox",
-        "number": 3859,
-        "status": "open",
-        "draft": false,
-        "title": "perf(execd): reuse reverse-proxy response buffers for streamed requests",
         "date": "2026-12-23"
       },
       {
@@ -171,7 +180,7 @@
         "date": "2026-12-13"
       }
     ],
-    "checkedAt": 1798293290476,
+    "checkedAt": 1798301977320,
     "retryAt": 0,
     "warning": null
   },
@@ -370,7 +379,7 @@
         "sha": "b2dfb945366045db3cc704976c4354c9704cb4c7"
       }
     ],
-    "checkedAt": 1798287267008,
+    "checkedAt": 1798302035283,
     "retryAt": 0,
     "warning": null
   }

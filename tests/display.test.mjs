@@ -3,11 +3,9 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {createRequire} from 'node:module'
+import {Site} from '../components/range/site.tsx'
 import {visibleSnapshot} from '../lib/range/visibility.ts'
 
-// Load Next's CommonJS image component through its native module entry in Node.
-const {Site} = createRequire(import.meta.url)('../components/range/site.tsx')
 const seed = JSON.parse(readFileSync(new URL('../lib/range/seed.json', import.meta.url), 'utf8'))
 // Exercise stale and newly closed rows even when the bundled public seed has none.
 const sample = {

@@ -1,5 +1,7 @@
 # Range 的个人网站
 
+[访问网站](https://rangeegnar.github.io/range-portfolio/) · [项目](https://rangeegnar.github.io/range-portfolio/projects/) · [开源贡献](https://rangeegnar.github.io/range-portfolio/contributions/) · [技术笔记](https://rangeegnar.github.io/range-portfolio/notes/)
+
 记录我在 DeerFlow、OpenSandbox 等项目里的开源贡献，以及自己做的开发工具和[技术笔记](https://github.com/rangeegnar/range-study)。
 
 ![个人网站首页预览](docs/preview.png)
@@ -15,7 +17,7 @@ npm ci
 npm run preview:local
 ```
 
-打开 [http://127.0.0.1:4326](http://127.0.0.1:4326)。网站使用 Next.js、React 和 TypeScript，动态同步需要 Node.js 服务端。
+打开 [http://127.0.0.1:4326](http://127.0.0.1:4326)。本地预览使用 Next.js。公开网站是同一套 React 和 TypeScript 组件生成的静态页面，无需运行 Node.js 服务端。
 
 ## 内容与更新
 
@@ -23,12 +25,18 @@ npm run preview:local
 - **开源贡献**：按上游仓库、状态和关键词检索，可直接输入 PR 编号。只展示进行中（含草稿）和已合并的记录。关闭未合并的 PR 不进入页面、筛选、计数或接口响应；重新打开后会随下次同步恢复。
 - **技术笔记**：目录仅来自 [range-study](https://github.com/rangeegnar/range-study)，原文在 GitHub 阅读。
 
-三个栏目独立缓存一小时。页面先显示已保存的内容；打开页面时检查缓存，只有到期的栏目才请求 GitHub。无人访问时不轮询。并发请求在同一服务实例内合并。限流或网络失败时保留上次结果，到重试时间后由下次访问触发。进程重启后可从仓库内的公开快照恢复。
+GitHub Pages 先显示构建时的公开快照。首次访问时，浏览器匿名请求 GitHub；三个栏目各自在该浏览器中缓存一小时，四个页面共用。再次打开页面时只更新到期的栏目，不在后台轮询。遇到限流或网络故障时保留上次结果，等重试时间到了再由访问触发。禁用本地存储后仍能浏览，但不能跨页面复用缓存。Next.js 版改由服务端共享一小时缓存。
+
+## GitHub Pages 发布
+
+在 `main` 分支安装依赖后运行 `npm run build:pages`。生成的 `pages-dist/` 对应网站的 `/range-portfolio/` 路径，包含四个页面、静态资源和 `.nojekyll`。
+
+模板或样式变更后，把该目录的**内容**同步到独立的 `gh-pages` 分支根目录并提交推送。只发布生成文件，不上传本地配置或凭据。GitHub Pages 使用该分支的 `/ (root)` 目录。公开的项目、PR 状态和笔记目录更新无需重新部署。
 
 ## 代码与素材
 
 - [页面组件](components/range) · [配色与排版](app/globals.css) · [移动端](app/small.css)
-- [公开数据来源](lib/range/github.ts) · [同步与缓存](lib/range/sync.ts) · [PR 展示规则](lib/range/visibility.ts)
+- [公开数据来源](lib/range/github.ts) · [浏览器缓存](lib/range/browser.ts) · [同步规则](lib/range/sync.ts) · [PR 展示规则](lib/range/visibility.ts)
 - [项目截图、头像、标志与字体来源](SOURCES.md)
 
 ## 测试与生产运行
@@ -37,6 +45,7 @@ npm run preview:local
 npm test
 npm run typecheck
 npm run lint
+npm run build:pages
 npm run build
 npm start
 ```

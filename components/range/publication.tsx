@@ -1,4 +1,5 @@
-import Image from 'next/image'
+import { Picture } from './picture'
+import { sitePath } from './paths'
 import type { ReactNode } from 'react'
 import { Icon, PullStatus, stateOf } from './icons'
 import { cleanPull, pullCaption } from './content'
@@ -28,7 +29,7 @@ export const repoName = (key: string) => names[key] || key.split('/')[1]
 type Collection = { projects: Project[]; pulls: Pull[] }
 
 export function Out({href, children, className}: {href: string; children: ReactNode; className?: string}) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
+  return <a href={sitePath(href)} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
 }
 export function Heading({id, children}: {id?: string; children: ReactNode}) {
   return <h2 className="section-heading" id={id}>{children}</h2>
@@ -62,7 +63,7 @@ function KnowledgeFeature({project}: {project: Project}) {
       <div>
         <h3>WeKnora Knowledge Suite</h3>
         <p><strong>在对话中查文档。</strong>我为 DeerFlow 做了一个知识中心。选好知识库，就能指定这次对话要查的文件。拿到回答后，点开引用可以回到原文。</p>
-        <p>我开发并维护这个<a href="/projects#knowledge" className="name">独立扩展</a>，代码托管在 DeerFlow 组织下。</p>
+        <p>我开发并维护这个<a href={sitePath('/projects#knowledge')} className="name">独立扩展</a>，代码托管在 DeerFlow 组织下。</p>
         <div className="references">
           <RepoLink href={project.url}>项目仓库</RepoLink>
           <Out href={release}>PyPI 0.1.0</Out>
@@ -70,19 +71,19 @@ function KnowledgeFeature({project}: {project: Project}) {
         </div>
       </div>
       <figure className="live-figure">
-        <Out href={image}><Image unoptimized loading="eager" src={image} alt="知识中心的 Wiki 关系图，节点之间的连线表示页面引用" width={1707} height={876}/></Out>
+        <Out href={image}><Picture loading="eager" src={image} alt="知识中心的 Wiki 关系图，节点之间的连线表示页面引用" width={1707} height={876}/></Out>
       </figure>
     </div>
-    <p className="more"><a href="/projects#personal-projects">查看全部个人项目 →</a></p>
+    <p className="more"><a href={sitePath('/projects#personal-projects')}>查看全部个人项目 →</a></p>
   </section>
 }
 
 function Logo({repo}: {repo: string}) {
-  if (repo === sgl) return <Image unoptimized width={2392} height={728} className="sglang" src="/images/sglang.png" alt="SGLang" loading="lazy"/>
-  if (repo === k8s) return <Image unoptimized width={3600} height={3493} className="k8s" src="/images/k8s.png" alt="Kubernetes" loading="lazy"/>
+  if (repo === sgl) return <Picture width={2392} height={728} className="sglang" src="/images/sglang.png" alt="SGLang" loading="lazy"/>
+  if (repo === k8s) return <Picture width={3600} height={3493} className="k8s" src="/images/k8s.png" alt="Kubernetes" loading="lazy"/>
   if (repo !== deer && repo !== sandbox) return <span className="generic-repo"><Icon name="mark-github"/>{repoName(repo)}</span>
   return <span className={'wordmark ' + (repo === deer ? 'deer' : 'sandbox')}>
-    <Image unoptimized width={repo === deer ? 2064 : 660} height={repo === deer ? 2591 : 660} alt="" src={repo === deer ? '/images/deer.svg' : '/images/opensandbox.svg'}/>{repoName(repo)}
+    <Picture width={repo === deer ? 2064 : 660} height={repo === deer ? 2591 : 660} alt="" src={repo === deer ? '/images/deer.svg' : '/images/opensandbox.svg'}/>{repoName(repo)}
   </span>
 }
 
@@ -123,7 +124,7 @@ function Upstreams({pulls, short = false}: {pulls: Pull[]; short?: boolean}) {
   return <section className="paper-section">
     <Heading id="contributions-title">开源贡献</Heading>
     {featured.map(repo => <Contribution key={repo} repo={repo} pulls={pulls} short={short}/>)}
-    <p className="more"><a href="/contributions">查看开源贡献 →</a></p>
+    <p className="more"><a href={sitePath('/contributions')}>查看开源贡献 →</a></p>
   </section>
 }
 
@@ -142,7 +143,7 @@ export function Home({projects, pulls}: Collection) {
         {cleanup && <>在 OpenSandbox 里，我为<Out href={cleanup.url} className="name">沙箱启动失败</Out>的情况补上了临时容器的清理逻辑。</>}</p>
       <p>{rc && <>我写了一个<strong>终端编程助手</strong> <Out href={rc.url}>rangeCode</Out>，退出后再打开，可以接着上次的会话工作。</>}
         {gs && <>平时读源码，我用 <Out href={gs.url} className="name">Great Skills</Out> 追踪函数调用、画流程图。</>}
-        读代码和学习分布式系统时遇到的问题，我都记在<a href="/notes" className="name">技术笔记</a>里。</p>
+        读代码和学习分布式系统时遇到的问题，我都记在<a href={sitePath('/notes')} className="name">技术笔记</a>里。</p>
     </section>
     <Upstreams pulls={pulls} short/>
     {knowledge && <KnowledgeFeature project={knowledge}/>}
@@ -153,10 +154,10 @@ function Software({item}: {item: Project}) {
   if (item.key === 'suite') return <article className="entry featured-project" data-project={item.key} id="knowledge">
     <div className="media project-pictures">
       <Out className="project-picture" href="/images/01-library-overview.jpg">
-        <Image unoptimized loading="eager" src="/images/01-library-overview.jpg" alt="知识中心里的知识库列表" width={1451} height={876}/>
+        <Picture loading="eager" src="/images/01-library-overview.jpg" alt="知识中心里的知识库列表" width={1451} height={876}/>
       </Out>
       <Out className="project-picture" href="/images/10-parse-timeline.jpg">
-        <Image unoptimized src="/images/10-parse-timeline.jpg" alt="文档处理时间线" width={1707} height={876}/>
+        <Picture src="/images/10-parse-timeline.jpg" alt="文档处理时间线" width={1707} height={876}/>
       </Out>
     </div>
     <div className="entry-text">

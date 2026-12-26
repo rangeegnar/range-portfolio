@@ -13,11 +13,11 @@ async function parsed<T>(res:Response){
 export function githubSource(send:typeof fetch=fetch):FetchSource{
   async function request(url:string,etag?:string){
     const headers:Record<string,string>={
-      'User-Agent':'Range-Portfolio/1.0 (+https://github.com/rangeegnar)',
       'Accept-Language':'en-US','Accept':url.startsWith(api)?'application/vnd.github+json':'text/html',
     }
+    if(typeof window==='undefined') headers['User-Agent']='Range-Portfolio/1.0 (+https://github.com/rangeegnar)'
     if(etag)headers['If-None-Match']=etag
-    const r=await send(url,{headers,signal:AbortSignal.timeout(9500)})
+    const r=await send(url,{headers,signal:AbortSignal.timeout(9500),credentials:'omit',referrerPolicy:'no-referrer'})
     if(r.status===403||r.status===429){
       const reset=Number(r.headers.get('x-ratelimit-reset'))*1000 || 0
       const wait=r.headers.get('retry-after')||'0'
