@@ -1,0 +1,34 @@
+{
+  "name": "range-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Range 的个人网站：开源贡献、个人项目与技术笔记",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "preview:local": "next dev --hostname 127.0.0.1 --port 4326",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --import tsx --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit --pretty false",
+    "lint": "eslint app components lib tests"
+  },
+  "dependencies": {
+    "lucide-react": "1.31.0",
+    "next": "16.3.4",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.3.4",
+    "tsx": "4.22.1",
+    "typescript": "5.9.3"
+  }
+}

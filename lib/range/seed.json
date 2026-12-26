@@ -1,0 +1,377 @@
+{
+  "projects": {
+    "data": [
+      {
+        "key": "suite",
+        "name": "deerflow-extension-knowledge-suite",
+        "repo": "deer-flow/deerflow-extension-knowledge-suite",
+        "url": "https://github.com/deer-flow/deerflow-extension-knowledge-suite",
+        "description": "WeKnora Knowledge Suite for DeerFlow",
+        "language": "",
+        "archived": false
+      },
+      {
+        "key": "rangecode",
+        "name": "rangeCode",
+        "repo": "rangeegnar/rangeCode",
+        "url": "https://github.com/rangeegnar/rangeCode",
+        "description": "",
+        "language": "Python",
+        "archived": false
+      },
+      {
+        "key": "great-skills",
+        "name": "Great-skills",
+        "repo": "rangeegnar/Great-skills",
+        "url": "https://github.com/rangeegnar/Great-skills",
+        "description": "",
+        "language": "HTML",
+        "archived": false
+      },
+      {
+        "key": "english-study",
+        "name": "English-Study",
+        "repo": "rangeegnar/English-Study",
+        "url": "https://github.com/rangeegnar/English-Study",
+        "description": "",
+        "language": "Python",
+        "archived": false
+      },
+      {
+        "key": "llm-campus-token-flash-sale-platforms",
+        "name": "LLM-Campus-Token-Flash-Sale-Platforms",
+        "repo": "rangeegnar/LLM-Campus-Token-Flash-Sale-Platforms",
+        "url": "https://github.com/rangeegnar/LLM-Campus-Token-Flash-Sale-Platforms",
+        "description": "",
+        "language": "Java",
+        "archived": false
+      }
+    ],
+    "checkedAt": 1798286919426,
+    "retryAt": 0,
+    "warning": null
+  },
+  "pulls": {
+    "data": [
+      {
+        "url": "https://github.com/sgl-project/sglang/pull/61863",
+        "repo": "sgl-project/sglang",
+        "number": 61863,
+        "status": "open",
+        "draft": false,
+        "title": "[Doc] [NPU] meetup: Record Qwen3.8-27B deployment and tuning on A2",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/bytedance/deer-flow/pull/9256",
+        "repo": "bytedance/deer-flow",
+        "number": 9256,
+        "status": "merged",
+        "draft": false,
+        "title": "feat(workspace): offer an editable next-message suggestion in the composer",
+        "date": "2026-12-25"
+      },
+      {
+        "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3826",
+        "repo": "opensandbox-group/OpenSandbox",
+        "number": 3826,
+        "status": "merged",
+        "draft": false,
+        "title": "fix(server): handle missing and timed-out OSSFS unmount helpers during Docker cleanup",
+        "date": "2026-12-24"
+      },
+      {
+        "url": "https://github.com/bytedance/deer-flow/pull/9388",
+        "repo": "bytedance/deer-flow",
+        "number": 9388,
+        "status": "open",
+        "draft": false,
+        "title": "feat(runtime): support Redis Cluster in RedisStreamBridge",
+        "date": "2026-12-23"
+      },
+      {
+        "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3859",
+        "repo": "opensandbox-group/OpenSandbox",
+        "number": 3859,
+        "status": "open",
+        "draft": false,
+        "title": "perf(execd): reuse reverse-proxy response buffers for streamed requests",
+        "date": "2026-12-23"
+      },
+      {
+        "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3818",
+        "repo": "opensandbox-group/OpenSandbox",
+        "number": 3818,
+        "status": "open",
+        "draft": false,
+        "title": "fix(server): reconcile interrupted Docker egress sidecar pauses",
+        "date": "2026-12-23"
+      },
+      {
+        "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3817",
+        "repo": "opensandbox-group/OpenSandbox",
+        "number": 3817,
+        "status": "open",
+        "draft": false,
+        "title": "fix(server): retry sandbox expiration when Docker container lookup times out",
+        "date": "2026-12-23"
+      },
+      {
+        "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3776",
+        "repo": "opensandbox-group/OpenSandbox",
+        "number": 3776,
+        "status": "open",
+        "draft": false,
+        "title": "test(server): cover shared OSSFS mount cleanup after sandbox expiration on restart",
+        "date": "2026-12-23"
+      },
+      {
+        "url": "https://github.com/kubernetes/kubernetes/pull/145270",
+        "repo": "kubernetes/kubernetes",
+        "number": 145270,
+        "status": "open",
+        "draft": false,
+        "title": "api: migrate PodSpec.RuntimeClassName to declarative validation",
+        "date": "2026-12-22"
+      },
+      {
+        "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3713",
+        "repo": "opensandbox-group/OpenSandbox",
+        "number": 3713,
+        "status": "merged",
+        "draft": false,
+        "title": "fix(server): clean up temporary execd containers on startup failure",
+        "date": "2026-12-15"
+      },
+      {
+        "url": "https://github.com/bytedance/deer-flow/pull/9282",
+        "repo": "bytedance/deer-flow",
+        "number": 9282,
+        "status": "merged",
+        "draft": false,
+        "title": "fix(workspace): wait for follow-up config after successful replies",
+        "date": "2026-12-14"
+      },
+      {
+        "url": "https://github.com/bytedance/deer-flow/pull/9216",
+        "repo": "bytedance/deer-flow",
+        "number": 9216,
+        "status": "merged",
+        "draft": false,
+        "title": "fix(gateway): prevent /runs/wait from hanging when cleanup precedes the first read",
+        "date": "2026-12-14"
+      },
+      {
+        "url": "https://github.com/bytedance/deer-flow/pull/9063",
+        "repo": "bytedance/deer-flow",
+        "number": 9063,
+        "status": "merged",
+        "draft": false,
+        "title": "feat(workspace): show chat and scheduled task status in the sidebar",
+        "date": "2026-12-13"
+      }
+    ],
+    "checkedAt": 1798293290476,
+    "retryAt": 0,
+    "warning": null
+  },
+  "notes": {
+    "data": [
+      {
+        "path": "deerflow/deerflow系统架构.md",
+        "topic": "DeerFlow",
+        "title": "DeerFlow 系统架构",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/deerflow/deerflow%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84.md",
+        "sha": "c2ab09126893e03fbb1c9db320f70334a308d16a"
+      },
+      {
+        "path": "opensandbox/Opensandbox 架构.md",
+        "topic": "OpenSandbox",
+        "title": "OpenSandbox 架构",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/opensandbox/Opensandbox%20%E6%9E%B6%E6%9E%84.md",
+        "sha": "237123e129643874384af601dbe412bf3933ec4a"
+      },
+      {
+        "path": "MIT-65840/MapReduce.md",
+        "topic": "分布式系统",
+        "title": "MapReduce：如何在集群上处理大规模数据",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/MapReduce.md",
+        "sha": "3a51f4817ae6ffe2591495f9a2d6d184e0f55a91"
+      },
+      {
+        "path": "k8s/use.md",
+        "topic": "Kubernetes",
+        "title": "Kubernetes 核心组件",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/k8s/use.md",
+        "sha": "f119fb00c2eb0d98ec31121d14b6d903502c5186"
+      },
+      {
+        "path": "RSI/study.md",
+        "topic": "Agent RSI",
+        "title": "AHE：编程智能体的运行框架如何自动演化",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/RSI/study.md",
+        "sha": "6263375eb32c6eae153a67dc520ee05fdb397fc0"
+      },
+      {
+        "path": "opensandbox/opensandbox 链路.md",
+        "topic": "OpenSandbox",
+        "title": "Docker 容器的调用链路",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/opensandbox/opensandbox%20%E9%93%BE%E8%B7%AF.md",
+        "sha": "e902b729e67216a4e6227c4ce949eed0e8068bf3"
+      },
+      {
+        "path": "deerflow/Linux Docker 部署 DeerFlow 和 OpenSandbox.md",
+        "topic": "DeerFlow",
+        "title": "用 Docker 部署 DeerFlow、OpenSandbox 和 WeKnora",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/deerflow/Linux%20Docker%20%E9%83%A8%E7%BD%B2%20DeerFlow%20%E5%92%8C%20OpenSandbox.md",
+        "sha": "d8726b4de9b2cebb158df3e7c8026fef6e86d7b0"
+      },
+      {
+        "path": "deerflow/分布式部署教程.md",
+        "topic": "DeerFlow",
+        "title": "DeerFlow 分布式部署",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/deerflow/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%95%99%E7%A8%8B.md",
+        "sha": "67613e95caf9dd67e36af0ed12255728f0d6b19f"
+      },
+      {
+        "path": "opensandbox/Firecracker.md",
+        "topic": "OpenSandbox",
+        "title": "Firecracker 架构",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/opensandbox/Firecracker.md",
+        "sha": "8bce94255853f5b40689a78042c7a4bc3ddf7358"
+      },
+      {
+        "path": "opensandbox/docker.md",
+        "topic": "OpenSandbox",
+        "title": "Docker 架构",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/opensandbox/docker.md",
+        "sha": "5745617c13bd482758a4b9e9858811df30344923"
+      },
+      {
+        "path": "opensandbox/k8s.md",
+        "topic": "OpenSandbox",
+        "title": "Kubernetes 架构",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/opensandbox/k8s.md",
+        "sha": "51e84b4d14853187b971aa5c832e3da0c806c822"
+      },
+      {
+        "path": "opensandbox/opendsandbox-use.md",
+        "topic": "OpenSandbox",
+        "title": "OpenSandbox Python SDK 使用笔记",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/opensandbox/opendsandbox-use.md",
+        "sha": "5ba758b2bf9c44472b1ab10724b5bea518ddbfb4"
+      },
+      {
+        "path": "opensandbox/opensandbox 文件目录.md",
+        "topic": "OpenSandbox",
+        "title": "OpenSandbox 源码目录",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/opensandbox/opensandbox%20%E6%96%87%E4%BB%B6%E7%9B%AE%E5%BD%95.md",
+        "sha": "c5db1cfd49400ad9ad7d222b19665e50f867f9f0"
+      },
+      {
+        "path": "MIT-65840/READ.md",
+        "topic": "分布式系统",
+        "title": "分布式系统第一讲与实验安排",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/READ.md",
+        "sha": "a4076efc56538d4dbe87bf32b42ad2565e7bca42"
+      },
+      {
+        "path": "k8s/bug.md",
+        "topic": "Kubernetes",
+        "title": "排查虚拟机 SSH 连接失败",
+        "translation": false,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/k8s/bug.md",
+        "sha": "db3aaff7abab3b5199f241da61d8d0bcca731c97"
+      },
+      {
+        "path": "MIT-65840/paper/translate/atomicity-ch9.md",
+        "topic": "分布式系统",
+        "title": "原子性：并发控制与分布式提交",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/atomicity-ch9.md",
+        "sha": "b15af760cd74a402bd35e090bc4c869af44abd21"
+      },
+      {
+        "path": "MIT-65840/paper/translate/aurora.md",
+        "topic": "分布式系统",
+        "title": "Amazon Aurora 的设计考量",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/aurora.md",
+        "sha": "e513d8500922d394316a3128bd3af55c6ffa4307"
+      },
+      {
+        "path": "MIT-65840/paper/translate/craq.md",
+        "topic": "分布式系统",
+        "title": "CRAQ：读多写少场景下的链式复制",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/craq.md",
+        "sha": "1dd77f4a3bc50d9cadca354b467e566a341ca86b"
+      },
+      {
+        "path": "MIT-65840/paper/translate/gfs.md",
+        "topic": "分布式系统",
+        "title": "Google 文件系统（GFS）",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/gfs.md",
+        "sha": "232847141acbdc1a453873438f157388e3ca7163"
+      },
+      {
+        "path": "MIT-65840/paper/translate/mapreduce.md",
+        "topic": "分布式系统",
+        "title": "MapReduce：简化大规模集群上的数据处理",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/mapreduce.md",
+        "sha": "ba4d75107bc0ce5f7b7f4c48c71ee8aacd51b0df"
+      },
+      {
+        "path": "MIT-65840/paper/translate/raft-extended.md",
+        "topic": "分布式系统",
+        "title": "Raft：寻找一种易于理解的共识算法",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/raft-extended.md",
+        "sha": "dd621482faf78effa20f85cb5d3a4819c887802b"
+      },
+      {
+        "path": "MIT-65840/paper/translate/thekkath-frangipani.md",
+        "topic": "分布式系统",
+        "title": "Frangipani：可扩展的分布式文件系统",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/thekkath-frangipani.md",
+        "sha": "a296fab217fb479f9e4882b827fa83403257b73e"
+      },
+      {
+        "path": "MIT-65840/paper/translate/vm-ft.md",
+        "topic": "分布式系统",
+        "title": "容错虚拟机的设计",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/vm-ft.md",
+        "sha": "edd8313234ed793be78fe00812361109aee70e70"
+      },
+      {
+        "path": "MIT-65840/paper/translate/zookeeper.md",
+        "topic": "分布式系统",
+        "title": "ZooKeeper：互联网规模系统的无等待协调服务",
+        "translation": true,
+        "url": "https://github.com/rangeegnar/range-study/blob/main/MIT-65840/paper/translate/zookeeper.md",
+        "sha": "b2dfb945366045db3cc704976c4354c9704cb4c7"
+      }
+    ],
+    "checkedAt": 1798287267008,
+    "retryAt": 0,
+    "warning": null
+  }
+}
