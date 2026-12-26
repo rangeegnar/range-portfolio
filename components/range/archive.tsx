@@ -1,22 +1,35 @@
-import { useState } from 'react'
+import { useRef } from 'react'
 import { useLocale } from './locale'
-import { ChevronDown, Search } from 'lucide-react'
+import { ChevronDown, Search, X } from 'lucide-react'
 import type { Note } from '../../lib/range/data'
 import type { VisiblePull as Pull } from '../../lib/range/visibility'
-import { cleanPull, matchText } from './content'
+import { cleanPull, repoName } from './content'
+import { findNotes, findPulls, topicEnglish, topicKey, type State } from './filters'
+import { useFilters } from './use-filters'
 import { indexNote } from './note-index'
-import { repoName } from './publication'
 import { Heading } from './elements'
-import { PullStatus, StateIcon, pullLabels, englishLabels, status } from './icons'
+import { PullStatus, StateIcon, pullLabels, englishLabels } from './icons'
 
 function Find({id, query, change, hint}: {
   id: string; query: string; change: (query: string) => void; hint: string
 }) {
-  return <label className="search-field" htmlFor={id}>
-    <Search size={19} aria-hidden="true" strokeWidth={1.55}/>
-    <input id={id} type="search" aria-label={hint} autoComplete="off" value={query}
-      placeholder={hint} onChange={e => change(e.currentTarget.value)}/>
-  </label>
+  const {t} = useLocale()
+  const input = useRef<HTMLInputElement>(null)
+  return <div className="search-field">
+    <Search size={19} aria-hidden="true" strokeWidth={1.65}/>
+    <input ref={input} id={id} type="search" aria-label={hint} autoComplete="off"
+      maxLength={240} value={query} placeholder={hint} onChange={e => change(e.currentTarget.value)}
+      onKeyDown={e => {
+        if (e.key === 'Escape' && !e.nativeEvent.isComposing && query) {
+          e.preventDefault()
+          change('')
+        }
+      }}/>
+    {query && <button className="clear-query" type="button" aria-label={t('清除搜索','Clear search')}
+      onClick={() => {change(''); input.current?.focus()}}>
+      <X size={17} aria-hidden="true"/>
+    </button>}
+  </div>
 }
 
 function Count({count, noun, active, reset}: {count: number; noun: string; active: boolean; reset: () => void}) {
@@ -57,54 +70,60 @@ export function NoteSample({items}: {items: Note[]}) {
 
 const all = '全部'
 const translated = '译文'
-const topics: Record<string,string> = {全部:'All', 译文:'Translations', 分布式系统:'Distributed systems', 笔记:'Notes'}
 export function Notes({items}: {items: Note[]}) {
-  const [query, setQuery] = useState('')
   const {lang, t} = useLocale()
-  const [tab, setTab] = useState(all)
-  const rows = items.map(item => indexNote(item,lang))
-  const categories = [...new Set([all, ...rows.map(row => row.topic), translated])]
+  const {filters, change, reset} = useFilters()
+  const categories = [...new Set([all, ...items.map(row => row.topic), translated])]
+  const tab = categories.find(topic => topicKey(topic) === filters.topic) || all
+  const rows = findNotes(items, filters.q).map(item => indexNote(item,lang))
   const wanted = (row: Note, topic: string) => topic === all || (topic === translated ? row.translation : row.topic === topic)
-  const found = rows.filter(row => wanted(row, tab) &&
-    matchText(query, row.title, row.topic, topics[row.topic] || '', row.description, row.path, row.translation ? '译文 translation' : '笔记 note'))
+  const count = (topic: string) => rows.filter(row => wanted(row, topic)).length
+  const found = rows.filter(row => wanted(row, tab))
     .sort((a, b) => (b.day || '9999').localeCompare(a.day || '9999'))
   return <section className="archive">
     <h1>{t('技术笔记','Technical notes')}</h1>
     <div className="tools">
-      <Find id="find-note" hint={t('搜索标题、摘要或主题','Search titles, summaries or topics')} query={query} change={setQuery}/>
+      <Find id="find-note" hint={t('搜索标题、摘要或主题','Search titles, summaries or topics')}
+        query={filters.q} change={q => change({q})}/>
+      <label className="repo-filter topic-filter" htmlFor="topic">
+        <select id="topic" aria-label={t('按主题筛选','Filter by topic')} value={topicKey(tab)}
+          onChange={e => change({topic:e.currentTarget.value})}>
+          {categories.map(topic => <option key={topic} value={topicKey(topic)}>
+            {t(topic, topicEnglish(topic))} ({count(topic)})
+          </option>)}
+        </select>
+        <ChevronDown aria-hidden="true" size={17}/>
+      </label>
     </div>
-    <div className="categories" role="group" aria-label={t('筛选笔记','Filter notes')}>
+    <div className="categories note-topics" role="group" aria-label={t('筛选笔记','Filter notes')}>
       {categories.map(topic => <button key={topic} type="button" data-topic={topic}
-        aria-pressed={tab === topic} onClick={() => setTab(topic)}>
-        {t(topic, Object.hasOwn(topics, topic) ? topics[topic] : topic)}<span className="count">{rows.filter(row => wanted(row, topic)).length}</span>
+        aria-pressed={tab === topic} onClick={() => change({topic:topicKey(topic)})}>
+        {t(topic,topicEnglish(topic))}<span className="count">{count(topic)}</span>
       </button>)}
     </div>
-    <Count count={found.length} noun={t('篇文章','note')} active={tab !== all || !!query}
-      reset={() => {setQuery(''); setTab(all)}}/>
+    <Count count={found.length} noun={t('篇文章','note')} active={tab !== all || !!filters.q} reset={reset}/>
     {found.map(row => <NoteRow key={row.path} row={row}/> )}
   </section>
 }
 
 const states = {all: '全部', open: pullLabels.open, merged: pullLabels.merged}
-type State = keyof typeof states
 export function Contributions({items}: {items: Pull[]}) {
-  const [query, setQuery] = useState('')
   const {lang, t} = useLocale()
-  const [tab, setTab] = useState<State>('all')
-  const [selectedRepo, setRepo] = useState('')
+  const {filters, change, reset} = useFilters()
+  const {state:tab, q:query, repo:selectedRepo} = filters
   const repos = Array.from(new Set(items.map(p => p.repo)))
   // A refresh may close the last visible PR in the selected repository.
   const repo = repos.includes(selectedRepo) ? selectedRepo : ''
-  const candidates = items.filter(p => (!repo || repo === p.repo) &&
-    matchText(query, repoName(p.repo), p.repo, cleanPull(p), cleanPull(p,'en'), p.title, '#' + p.number, status(p), status(p,'en')))
+  const candidates = findPulls(items,query,repo)
   const wanted = (p: Pull, state: State) => state === 'all' || p.status === state
   const found = candidates.filter(p => wanted(p, tab))
   return <section className="archive pr-list">
     <h1>{t('开源贡献','Open source contributions')}</h1>
     <div className="tools">
-      <Find id="find-pr" hint={t('搜索改动、仓库或 PR 编号','Search changes, repositories or PR numbers')} query={query} change={setQuery}/>
+      <Find id="find-pr" hint={t('搜索改动、仓库或 PR 编号','Search by change, repository or PR number')}
+        query={query} change={q => change({q})}/>
       <label className="repo-filter" htmlFor="repo">
-        <select id="repo" aria-label={t('按上游仓库筛选','Filter by repository')} value={repo} onChange={e => setRepo(e.currentTarget.value)}>
+        <select id="repo" aria-label={t('按上游仓库筛选','Filter by repository')} value={repo} onChange={e => change({repo:e.currentTarget.value})}>
           <option value="">{t('全部仓库','All repositories')}</option>
           {repos.map(value => <option key={value} value={value}>{repoName(value)}</option>)}
         </select>
@@ -113,12 +132,12 @@ export function Contributions({items}: {items: Pull[]}) {
     </div>
     <div className="categories" role="group" aria-label={t('按 PR 状态筛选','Filter by PR status')}>
       {(Object.keys(states) as State[]).map(state => <button key={state} type="button" data-filter={state}
-        aria-pressed={tab === state} onClick={() => setTab(state)}>
+        aria-pressed={tab === state} onClick={() => change({state})}>
         {state !== 'all' && <StateIcon state={state}/>}{t(states[state], state === 'all' ? 'All' : englishLabels[state])}<span className="count">{candidates.filter(row => wanted(row, state)).length}</span>
       </button>)}
     </div>
     <Count count={found.length} noun={t('个 PR','PR')} active={tab !== 'all' || !!query || !!repo}
-      reset={() => {setQuery(''); setRepo(''); setTab('all')}}/>
+      reset={reset}/>
     {found.map(p => <article key={p.url} className="archive-row">
       <time dateTime={p.date}>{p.date}</time>
       <div>
@@ -126,7 +145,8 @@ export function Contributions({items}: {items: Pull[]}) {
           target="_blank" rel="noopener noreferrer">{cleanPull(p,lang)}</a></h2>
         <div className="record-info">
           <a href={'https://github.com/' + p.repo} target="_blank" rel="noopener noreferrer">{repoName(p.repo)}</a>
-          <span>#{p.number}</span>
+          <a className="pr-number" href={p.url} target="_blank" rel="noopener noreferrer"
+            aria-label={repoName(p.repo) + ' #' + p.number}>#{p.number}</a>
         </div>
       </div>
       <PullStatus pull={p}/>

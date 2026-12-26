@@ -1,9 +1,9 @@
-.tools { display: flex; gap: 14px; margin-top: 22px; }
+.tools { display: flex; gap: 12px; margin-top: 24px; }
 .search-field, .repo-filter {
   display: flex; align-items: center; height: 48px; border: 1px solid var(--control);
   background: var(--panel); border-radius: 4px; font-weight: 400;
 }
-.search-field { flex: 1; gap: 10px; padding: 0 13px; color: var(--muted); min-width: 0; }
+.search-field { flex: 1; gap: 9px; padding: 0 8px 0 14px; color: var(--muted); min-width: 0; }
 .search-field svg { flex: none; }
 .search-field input {
   width: 100%; height: 100%; min-width: 0;
@@ -12,39 +12,49 @@
 }
 .search-field input::placeholder { color: var(--muted); opacity: 1; }
 .search-field input { caret-color: var(--link); }
+.search-field input::-webkit-search-cancel-button { appearance: none; }
+.search-field:focus-within > svg { color: var(--link); }
+.clear-query {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid;
+  place-items: center; color: var(--muted);
+}
+.clear-query:hover { color: var(--link); background: var(--tint); }
 .repo-filter option { background: var(--panel); color: var(--ink); }
 .search-field:focus-within, .repo-filter:focus-within { border-color: var(--link); outline: 1px solid var(--link); }
 .repo-filter { position: relative; width: 190px; font-size: 16px; color: var(--ink); }
+.topic-filter { display: none; }
 .repo-filter select {
   appearance: none; border: none; outline: none; background: transparent;
   width: 100%; height: 100%; padding: 0 35px 0 13px; text-overflow: ellipsis;
 }
 .repo-filter svg { position: absolute; right: 12px; color: var(--muted); pointer-events: none; }
-.categories { display: flex; gap: 4px 21px; flex-wrap: wrap; margin-top: 12px; border-bottom: 1px solid var(--line); }
+.categories { display: flex; gap: 4px 23px; flex-wrap: wrap; margin-top: 14px; border-bottom: 1px solid var(--line); }
 .categories button {
   display: inline-flex; align-items: center; gap: 6px; font-size: 15px; line-height: 1.6;
-  padding: 7px 0 8px; margin-bottom: -1px; color: var(--muted); border-bottom: 2px solid transparent;
+  min-height: 42px; padding: 7px 0 8px; margin-bottom: -1px; color: var(--muted); border-bottom: 2px solid transparent;
 }
 .categories button[aria-pressed="true"] { color: var(--link); border-bottom-color: var(--link); font-weight: 550; }
 .categories button:hover, .found button { color: var(--link); }
 .found button:hover { text-decoration: underline; }
-.categories .count { font-size: 14px; font-variant-numeric: tabular-nums; }
+.categories .count { font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 400; }
 .found {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  font-size: 13px; padding: 6px 0 9px; border-bottom: 1px solid var(--line); color: var(--muted);
+  font-size: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); color: var(--muted);
 }
+.found button { min-height: 34px; }
 .archive-row {
   display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; align-items: start;
   padding: 20px 0 21px; border-bottom: 1px solid var(--line);
 }
 .archive-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .archive-row :is(h2, h3) { font-size: 18px; font-weight: 600; line-height: 1.55; }
-.archive-row :is(h2, h3) a { text-decoration: none; }
-.archive-row :is(h2, h3) a:hover { text-decoration: underline; }
+.archive-row :is(h2, h3) a { color: var(--title); text-decoration: none; }
+.archive-row :is(h2, h3) a:is(:hover,:focus-visible) { color: var(--link); text-decoration: underline; }
 .archive-row time, .undated { color: var(--muted); font-size: 13.5px; padding-top: 3px; font-variant-numeric: tabular-nums; }
 .archive-row p { margin-top: 6px; color: var(--muted); font-size: 15px; }
 .record-info { display: flex; flex-wrap: wrap; margin-top: 6px; color: var(--muted); }
 .note-sample .archive-row { padding-block: 16px; }
+.note-sample .archive-row h3 a { color: var(--link); }
 .note-sample .archive-row:last-of-type { border: 0; padding-bottom: 0; }
 .note-sample .archive-row p { margin-top: 3px; font-size: 15px; }
 .pr-list .record-info { font-size: 15px; align-items: center; gap: 8px; }
@@ -53,4 +63,7 @@
 .pr-list .archive-row time { font-size: 14px; }
 .pr-list .record-info a { color: var(--muted); text-decoration: none; }
 .pr-list .record-info a:hover { color: var(--link); text-decoration: underline; }
+.pr-list .record-info .pr-number { color: var(--link); font-weight: 400; font-variant-numeric: tabular-nums; }
+.pr-list .record-info a { font-weight: 550; }
+.pr-list .archive-row:has(h2 a:hover) .pr-number { text-decoration: underline; }
 .empty { margin-top: 30px; font-size: 16px; color: var(--muted); }

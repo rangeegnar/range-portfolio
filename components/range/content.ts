@@ -1,6 +1,15 @@
 import type {Pull} from '../../lib/range/data'
 import type {Language} from './routes'
 
+export const deer = 'bytedance/deer-flow'
+export const sandbox = 'opensandbox-group/OpenSandbox'
+export const k8s = 'kubernetes/kubernetes'
+export const sgl = 'sgl-project/sglang'
+const names: Record<string, string> = {
+  [deer]: 'DeerFlow', [sandbox]: 'OpenSandbox', [k8s]: 'Kubernetes', [sgl]: 'SGLang',
+}
+export const repoName = (key: string) => names[key] || key.split('/')[1]
+
 const summaries:Record<string,string>={
   'bytedance/deer-flow#9256':'用 Tab 把下一句建议填入草稿，发送前仍可编辑',
   'bytedance/deer-flow#9216':'修复任务已完成、重试请求却一直等待的问题',
@@ -55,4 +64,7 @@ export function pullCaption(p: Pull, lang: Language = 'zh') {
   const id = p.repo + '#' + p.number
   return (lang === 'en' ? english[id]?.[0] : captions[id]) || p.title
 }
-export const matchText=(query:string,...words:string[])=>query.toLowerCase().trim().split(/\s+/).every(q=>words.join(' ').toLowerCase().includes(q))
+export function matchText(query: string, ...words: string[]) {
+  const text = words.join(' ').normalize('NFKC').toLowerCase()
+  return query.normalize('NFKC').toLowerCase().trim().split(/\s+/).every(q => text.includes(q))
+}

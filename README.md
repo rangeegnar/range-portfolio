@@ -25,6 +25,7 @@ npm run preview:local
 - **项目**：先列开源贡献，再列个人项目。[WeKnora Knowledge Suite](https://github.com/deer-flow/deerflow-extension-knowledge-suite) 是我开发维护的个人项目，代码托管在 DeerFlow 组织下，个人镜像不重复展示。
 - **开源贡献**：按上游仓库、状态和关键词检索，可直接输入 PR 编号。只展示进行中（含草稿）和已合并的记录。关闭未合并的 PR 不进入页面、筛选、计数或接口响应；重新打开后会随下次同步恢复。
 - **技术笔记**：目录仅来自 [range-study](https://github.com/rangeegnar/range-study)，原文在 GitHub 阅读。
+- **检索**：点击项目旁的“进行中”或“已合并”可以查看[对应仓库的贡献](https://rangeegnar.github.io/range-portfolio/contributions/?repo=bytedance%2Fdeer-flow&state=open)。搜索支持中英文和 PR 编号，筛选条件会留在网址中，切换语言、刷新及分享时保留。清空输入框可按 Esc。
 
 GitHub Pages 先显示构建时的公开快照。首次访问时，浏览器匿名请求 GitHub；三个栏目各自在该浏览器中缓存一小时，四个页面共用。再次打开页面时只更新到期的栏目，不在后台轮询。遇到限流或网络故障时保留上次结果，等重试时间到了再由访问触发。禁用本地存储后仍能浏览，但不能跨页面复用缓存。Next.js 版改由服务端共享一小时缓存。
 

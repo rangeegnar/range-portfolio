@@ -11,6 +11,9 @@
   .categories { column-gap: 17px; }
 }
 @media (max-width: 969px) {
+  .topic-filter { display: flex; }
+  .note-topics { display: none; }
+  .archive:not(.pr-list) .tools { margin-bottom: 8px; }
   :root { --gutter: 20px; }
   .shell { grid-template-columns: 165px minmax(0, 1fr); gap: 26px; }
   .avatar { width: 140px; }
@@ -64,7 +67,7 @@
   .spotlight, .entry { margin-top: 13px; }
   .entry + .entry { margin-top: 24px; padding-top: 20px; }
   .tools { gap: 9px; margin-top: 17px; }
-  .repo-filter { width: 148px; }
+  .repo-filter { width: 164px; }
   .archive-row { gap: 12px; }
   .references { column-gap: 14px; }
 }
@@ -120,7 +123,8 @@
   .tools { flex-wrap: wrap; }
   .search-field { flex-basis: 100%; }
   .repo-filter { flex: 1; height: 42px; }
-  .found { font-size: 13px; }
+  .found { font-size: 14px; }
+  .archive:not(.pr-list) .tools { margin-bottom: 6px; }
 }
 @media (max-width: 359px) {
   .language-toggle .full-label { display: none; }

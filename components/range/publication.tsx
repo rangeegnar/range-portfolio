@@ -1,31 +1,27 @@
 import {Picture} from './picture'
-import {Icon, PullStatus, stateOf} from './icons'
-import {cleanPull, pullCaption} from './content'
-import {profile, username, type Project} from '../../lib/range/data'
+import {Icon, PullStatus, stateOf, status} from './icons'
+import {cleanPull, pullCaption, deer, sandbox, k8s, sgl, repoName} from './content'
+import {contributionPath} from './filters'
+import {profile, type Project} from '../../lib/range/data'
 import type {VisiblePull as Pull} from '../../lib/range/visibility'
 import {useLocale} from './locale'
 import {Heading, Out, RepoLink} from './elements'
 import {KnowledgeFeature, Software} from './software'
 
 const source = 'https://github.com/'
-const deer = 'bytedance/deer-flow'
-const sandbox = 'opensandbox-group/OpenSandbox'
-const k8s = 'kubernetes/kubernetes'
-const sgl = 'sgl-project/sglang'
-const names: Record<string, string> = {
-  [deer]: 'DeerFlow', [sandbox]: 'OpenSandbox', [k8s]: 'Kubernetes', [sgl]: 'SGLang',
-}
-export const repoName = (key: string) => names[key] || key.split('/')[1]
 type Collection = {projects: Project[]; pulls: Pull[]}
 
 function RepositoryPulls({items}: {items: Pull[]}) {
-  const {lang} = useLocale()
+  const {lang, href} = useLocale()
   return <div className="pr-groups">
     {(['open', 'draft', 'merged'] as const).map(state => {
       const members = items.filter(p => stateOf(p) === state)
       if (!members.length) return null
       return <div key={state} className="pr-group" data-group={state}>
-        <PullStatus pull={members[0]}/>
+        <a className="status-link" href={href(contributionPath(members[0].repo,members[0].status))}
+          aria-label={repoName(members[0].repo) + ' · ' + status(members[0],lang)}>
+          <PullStatus pull={members[0]}/>
+        </a>
         <div className="group-links">
           {members.map(p => <a key={p.url} className="pr-link" href={p.url}
             target="_blank" rel="noopener noreferrer" title={cleanPull(p,lang)}>
@@ -50,17 +46,18 @@ function Logo({repo}: {repo: string}) {
 }
 
 function Contribution({repo, pulls, short}: {repo: string; pulls: Pull[]; short: boolean}) {
-  const {t} = useLocale()
+  const {t, href} = useLocale()
   const prs = pulls.filter(p => p.repo === repo)
   if (!prs.length) return null
   const get = (n: number) => prs.find(p => p.number === n)
-  const list = source + repo + '/pulls?q=' + encodeURIComponent('is:pr author:' + username)
   return <article className="entry upstream" data-upstream={repo}>
     <div className="upstream-identity">
       <h3><Out href={source + repo} className="media logo-area"><Logo repo={repo}/></Out></h3>
       <div className="references">
         <RepoLink href={source + repo}>{t('仓库','Repo')}</RepoLink>
-        <Out href={list} className="icon-link"><Icon name="git-pull-request"/><span>{t('我的 PR','My PRs')}</span></Out>
+        <a href={href(contributionPath(repo))} className="icon-link">
+          <Icon name="git-pull-request"/><span>{t('我的 PR','My PRs')}</span>
+        </a>
       </div>
     </div>
     <div className="entry-text">
