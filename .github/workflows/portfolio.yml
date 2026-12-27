@@ -1,0 +1,69 @@
+name: Refresh Range portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+
+permissions: {}
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'rangeegnar/range-portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      deploy: ${{ steps.copy.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate source
+        if: github.event_name != 'schedule'
+        run: |
+          npm test
+          npm run typecheck
+          npm run lint
+      - name: Read public GitHub sources
+        run: node --import tsx scripts/discover.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Summarize changed entries
+        id: copy
+        run: node scripts/publish-copy.mjs
+        env:
+          ECNU_API_KEY: ${{ secrets.ECNU_API_KEY }}
+      - name: Render public pages
+        if: steps.copy.outputs.deploy == 'true'
+        run: npm run build:pages
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.copy.outputs.deploy == 'true'
+        with:
+          path: pages-dist
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Publish to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

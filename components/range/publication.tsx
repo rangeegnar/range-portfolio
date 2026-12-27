@@ -1,4 +1,5 @@
 import {Picture} from './picture'
+import {pullCopy} from '../../lib/range/annotations'
 import {Icon, PullStatus, stateOf, status} from './icons'
 import {cleanPull, pullCaption, deer, sandbox, k8s, sgl, repoName} from './content'
 import {contributionPath} from './filters'
@@ -46,10 +47,14 @@ function Logo({repo}: {repo: string}) {
 }
 
 function Contribution({repo, pulls, short}: {repo: string; pulls: Pull[]; short: boolean}) {
-  const {t, href} = useLocale()
+  const {t, href, lang} = useLocale()
   const prs = pulls.filter(p => p.repo === repo)
   if (!prs.length) return null
   const get = (n: number) => prs.find(p => p.number === n)
+  const lead = prs.map(pullCopy).find(Boolean)
+  const custom = (repo === deer && (get(9216) || (!short && get(9256)))) ||
+    (repo === sandbox && (get(3713) || (!short && get(3826)))) ||
+    (repo === k8s && get(145270)) || (repo === sgl && get(61863))
   return <article className="entry upstream" data-upstream={repo}>
     <div className="upstream-identity">
       <h3><Out href={source + repo} className="media logo-area"><Logo repo={repo}/></Out></h3>
@@ -89,6 +94,7 @@ function Contribution({repo, pulls, short}: {repo: string; pulls: Pull[]; short:
         '我把在 A2 上部署和调优 Qwen3.8-27B 的过程整理成文档，提交给了 SGLang 社区。',
         'I submitted a guide to deploying and tuning Qwen3.8-27B on A2 for the SGLang community.'
       )}</p>}
+      {!custom && lead && <p>{lead[lang].summary}</p>}
       <RepositoryPulls items={prs}/>
     </div>
   </article>

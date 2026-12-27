@@ -1,4 +1,5 @@
 import revisions from '../../lib/range/revisions.json'
+import {annotation} from '../../lib/range/annotations'
 import type {Note} from '../../lib/range/data'
 import type {Language} from './routes'
 
@@ -83,6 +84,8 @@ export function indexNote(item: Note, lang: Language = 'zh') {
   const current = known[item.path]
   const verified = !!current && current.sha === item.sha
   const translated = lang === 'en' && verified ? english[item.path] : undefined
+  const copy = !verified && item.sha ? annotation('note:'+item.path,item.sha) : undefined
+  if (copy) return {...item,title:copy[lang].title,description:copy[lang].summary,day:copy.day}
   return {
     ...item,
     title: translated?.[0] ?? item.title,

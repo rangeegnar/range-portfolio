@@ -4,6 +4,7 @@ import { ChevronDown, Search, X } from 'lucide-react'
 import type { Note } from '../../lib/range/data'
 import type { VisiblePull as Pull } from '../../lib/range/visibility'
 import { cleanPull, repoName } from './content'
+import { pullCopy } from '../../lib/range/annotations'
 import { findNotes, findPulls, topicEnglish, topicKey, type State } from './filters'
 import { useFilters } from './use-filters'
 import { indexNote } from './note-index'
@@ -143,6 +144,7 @@ export function Contributions({items}: {items: Pull[]}) {
       <div>
         <h2><a href={p.url} data-pr={p.number} data-repo={p.repo} data-status={p.status} title={p.title}
           target="_blank" rel="noopener noreferrer">{cleanPull(p,lang)}</a></h2>
+        {pullCopy(p) && <p className="pr-abstract">{pullCopy(p)?.[lang].summary}</p>}
         <div className="record-info">
           <a href={'https://github.com/' + p.repo} target="_blank" rel="noopener noreferrer">{repoName(p.repo)}</a>
           <a className="pr-number" href={p.url} target="_blank" rel="noopener noreferrer"

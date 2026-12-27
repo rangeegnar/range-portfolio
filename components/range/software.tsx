@@ -1,4 +1,5 @@
 import type {Project} from '../../lib/range/data'
+import {projectCopy} from '../../lib/range/annotations'
 import {useLocale} from './locale'
 import {Heading, Out, RepoLink} from './elements'
 import {Preview} from './gallery'
@@ -67,7 +68,7 @@ function Suite({item}: {item: Project}) {
 }
 
 function useDetails(item: Project) {
-  const {t} = useLocale()
+  const {t,lang} = useLocale()
   const code = item.url + '/blob/main/'
   switch (item.key) {
     case 'rangecode': return {
@@ -110,7 +111,7 @@ function useDetails(item: Project) {
       text: t('这个网站的源码。项目、贡献和笔记目录来自 GitHub，浏览器在访问时按需更新。',
         'The source code for this site. It reads public projects, pull requests and notes from GitHub on demand.'),
     }
-    default: return {name: item.name, text: item.description || item.repo}
+    default: return {name: item.name, text: projectCopy(item)?.[lang].summary || item.description || item.repo}
   }
 }
 

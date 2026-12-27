@@ -3,6 +3,7 @@ import type {VisiblePull} from '../../lib/range/visibility'
 import {cleanPull, matchText, pullCaption, repoName} from './content'
 import {status} from './icons'
 import {indexNote} from './note-index'
+import {pullCopy} from '../../lib/range/annotations'
 
 export type State = 'all' | 'open' | 'merged'
 type Filters = {q: string; repo: string; state: State; topic: string}
@@ -52,5 +53,5 @@ export function findPulls(items: VisiblePull[], query: string, selectedRepo = ''
   const repo = items.some(p => p.repo === selectedRepo) ? selectedRepo : ''
   return items.filter(p => (!repo || p.repo === repo) && matchText(query,repoName(p.repo),p.repo,
     cleanPull(p),cleanPull(p,'en'),pullCaption(p),pullCaption(p,'en'),p.title,'#' + p.number,
-    status(p),status(p,'en')))
+    status(p),status(p,'en'),pullCopy(p)?.zh.summary || '',pullCopy(p)?.en.summary || ''))
 }

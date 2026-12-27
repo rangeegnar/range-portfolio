@@ -36,6 +36,8 @@ const script = name(js, 'js')
 const style = name(css, 'css')
 await mkdir(out, {recursive:true})
 await writeFile(path.join(out,'.nojekyll'),'')
+// Public bilingual copy only. Never publish the input evidence, credentials or runner directory.
+await cp(path.join(root,'lib/range/editorial.json'),path.join(out,'range-digest.json'))
 await writeFile(path.join(out,script),js)
 await writeFile(path.join(out,style),css)
 for (const dir of ['images','licenses']) {

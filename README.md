@@ -37,7 +37,15 @@ GitHub Pages 先显示构建时的公开快照。首次访问时，浏览器匿�
 
 在 `main` 分支安装依赖后运行 `npm run build:pages`。生成的 `pages-dist/` 对应网站的 `/range-portfolio/` 路径，包含四个页面各自的中英文 HTML、静态资源和 `.nojekyll`。
 
-模板或样式变更后，把该目录的**内容**同步到独立的 `gh-pages` 分支根目录并提交推送。只发布生成文件，不上传本地配置或凭据。GitHub Pages 使用该分支的 `/ (root)` 目录。公开的项目、PR 状态和笔记目录更新无需重新部署。
+正式站由 [GitHub Actions](.github/workflows/portfolio.yml) 将静态产物发布到 Pages。推送到 `main`、手动运行或每小时第 23 分钟会检查数据（GitHub 排队可能延迟）。定时检查没有变化时跳过部署，不往主分支写入机器人提交。浏览器仍共用一小时的公开数据缓存，访问页面不会调用模型。
+
+### 双语介绍的更新
+
+1. 读取公开的 `rangeegnar/range-study` 笔记、外部开源贡献、个人项目 README。只处理公开内容，不读取评论，不下载或执行外部项目代码。保留人工撰写的介绍和与文件版本匹配的笔记摘要。
+2. 对新笔记或改过的 Markdown、尚无手写介绍的公开 PR 和项目，按内容指纹去重。向华东师大 `ecnu-plus` 串行提交有限的相关段落、PR 描述和改动片段，每轮最多 8 次。不要在公开资料中放敏感信息。只有中英文标题和简述来自模型，链接、日期、作者和状态由 GitHub 数据决定。
+3. 生成的双语文字随站点发布到 `range-digest.json`。后续构建读取上次发布的结果。无效输出不能替换有效内容；遇到限流时保留旧记录，未匹配到当前版本的笔记暂时只显示原文标题和链接。模型摘要可能有误，以链接原文为准。
+
+密钥只放在 **Settings → Secrets and variables → Actions → Repository secrets → ECNU_API_KEY**，不进客户端、源码或发布包。更新密钥后可在 Actions 的 **Refresh Range portfolio** 手动运行。采集步骤仅使用只读 GitHub token；模型步骤仅有 ECNU 密钥；独立部署作业只接收静态产物。公开仓库不要把不受信任的 PR 代码放进任何有密钥的作业。
 
 ## 代码与素材
 

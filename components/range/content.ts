@@ -1,4 +1,5 @@
 import type {Pull} from '../../lib/range/data'
+import {pullCopy} from '../../lib/range/annotations'
 import type {Language} from './routes'
 
 export const deer = 'bytedance/deer-flow'
@@ -42,7 +43,7 @@ const english: Record<string, [string, string]> = {
 }
 export function cleanPull(p: Pull, lang: Language = 'zh') {
   const id = p.repo + '#' + p.number
-  return (lang === 'en' ? english[id]?.[1] : summaries[id]) || p.title
+  return (lang === 'en' ? english[id]?.[1] : summaries[id]) || pullCopy(p)?.[lang].title || p.title
 }
 // Short captions belong to known contributions only. Never use this map to choose which PRs to show.
 const captions: Record<string, string> = {
@@ -62,7 +63,7 @@ const captions: Record<string, string> = {
 }
 export function pullCaption(p: Pull, lang: Language = 'zh') {
   const id = p.repo + '#' + p.number
-  return (lang === 'en' ? english[id]?.[0] : captions[id]) || p.title
+  return (lang === 'en' ? english[id]?.[0] : captions[id]) || pullCopy(p)?.[lang].title || p.title
 }
 export function matchText(query: string, ...words: string[]) {
   const text = words.join(' ').normalize('NFKC').toLowerCase()
