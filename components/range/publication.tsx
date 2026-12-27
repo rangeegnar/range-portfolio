@@ -1,7 +1,6 @@
 import {RepositoryLogo} from './repository-logo'
-import {pullCopy} from '../../lib/range/annotations'
 import {Icon, PullStatus, stateOf, status} from './icons'
-import {cleanPull, pullCaption, deer, sandbox, k8s, sgl, repoName} from './content'
+import {cleanPull, highlights, pullCaption, deer, sandbox, k8s, sgl, repoName} from './content'
 import {contributionPath} from './filters'
 import {profile, type Project} from '../../lib/range/data'
 import type {VisiblePull as Pull} from '../../lib/range/visibility'
@@ -38,11 +37,6 @@ function Contribution({repo, pulls, short}: {repo: string; pulls: Pull[]; short:
   const {t, href, lang} = useLocale()
   const prs = pulls.filter(p => p.repo === repo)
   if (!prs.length) return null
-  const get = (n: number) => prs.find(p => p.number === n)
-  const lead = prs.map(pullCopy).find(Boolean)
-  const custom = (repo === deer && (get(9216) || (!short && get(9256)))) ||
-    (repo === sandbox && (get(3713) || (!short && get(3826)))) ||
-    (repo === k8s && get(145270)) || (repo === sgl && get(61863))
   return <article className="entry upstream" data-upstream={repo}>
     <div className="upstream-identity">
       <h3><Out href={source + repo} className="media logo-area"><RepositoryLogo repo={repo}/></Out></h3>
@@ -54,35 +48,7 @@ function Contribution({repo, pulls, short}: {repo: string; pulls: Pull[]; short:
       </div>
     </div>
     <div className="entry-text">
-      {repo === deer && <>
-        {get(9216) && <p>{t(
-          '任务已经完成，客户端重试却一直等不到结果。我发现网关第一次读取事件流时，后台可能已经把它清空了。现在遇到这种情况，网关会直接返回保存好的结果。',
-          'A client could wait forever for a run that had already finished. If the event stream was cleared before the first read, the gateway now returns the saved result.'
-        )}</p>}
-        {!short && get(9256) && <p>{t(
-          '我也改了聊天框里下一条消息的交互。按 Tab 就可以把建议填进草稿，改好再发。',
-          'I also changed the message composer. Press Tab to put a suggested reply in the draft and edit it before sending.'
-        )}</p>}
-      </>}
-      {repo === sandbox && <>
-        {get(3713) && <p>{t(
-          '沙箱启动失败，准备环境用的临时容器却留在了宿主机上。我补上了启动和重新加载失败时的清理逻辑，让它们随沙箱一起释放。',
-          'A failed sandbox launch could leave temporary containers on the host. I added cleanup for failed launches and reloads so those containers are removed with the sandbox.'
-        )}</p>}
-        {!short && get(3826) && <p>{t(
-          '卸载 OSSFS 时，即便找不到卸载工具，或命令执行超时，清理流程仍会继续释放其他 Docker 资源。',
-          'Docker cleanup now continues even if the OSSFS unmount tool is missing or takes too long to respond.'
-        )}</p>}
-      </>}
-      {repo === k8s && get(145270) && <p>{t(
-        '我提交了一项改动，把 PodSpec.RuntimeClassName 字段的校验迁移到声明式校验框架中。',
-        'I proposed moving validation of PodSpec.RuntimeClassName to the declarative validation framework.'
-      )}</p>}
-      {repo === sgl && get(61863) && <p>{t(
-        '我把在 A2 上部署和调优 Qwen3.8-27B 的过程整理成文档，提交给了 SGLang 社区。',
-        'I submitted a guide to deploying and tuning Qwen3.8-27B on A2 for the SGLang community.'
-      )}</p>}
-      {!custom && lead && <p>{lead[lang].summary}</p>}
+      {highlights(prs,lang,short).map(row => <p key={row.id}>{row.text}</p>)}
       <RepositoryPulls items={prs}/>
     </div>
   </article>

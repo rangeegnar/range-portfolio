@@ -15,7 +15,7 @@
   }
   html, html:has(.viewer[open]) { overflow: visible; scrollbar-gutter: auto; }
   body { font-size: 11pt; line-height: 1.52; }
-  header, .viewer, .viewer::backdrop, .expand, .section-link, .tools, .categories, .found { display: none !important; }
+  header, .view-switch, .viewer, .viewer::backdrop, .expand, .section-link, .tools, .categories, .found { display: none !important; }
   .shell { display: block; padding: 0; }
   aside {
     display: grid; grid-template-columns: 50pt 1fr; gap: 12pt;
@@ -34,7 +34,10 @@
   .intro .focus, :lang(en) .intro .focus { font-size: 12pt; }
   .paper-section { margin-top: 17pt; }
   .entry, .archive-row, .spotlight, aside { break-inside: avoid; }
+  .date-group { grid-template-columns: 72pt minmax(0,1fr); gap: 10pt; }
+  .date-rail { padding-top: 10pt; }
   .archive-row { padding-block: 9pt; }
+  .archive:has(.view-switch[aria-expanded="false"]) .archive-row p { display: block; }
   .entry + .entry { margin-top: 12pt; padding-top: 12pt; }
   .entry, .spotlight { margin-top: 10pt; column-gap: 16pt; }
   .spotlight { grid-template-columns: 1fr 1fr; }

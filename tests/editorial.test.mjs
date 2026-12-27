@@ -71,6 +71,8 @@ test('provider request is a bounded, non-streaming POST to ECNU; raw errors and 
 })
 
 test('untrusted Markdown is reduced to plain evidence and invalid or fabricated outputs are rejected',()=>{
+  const settings=safeExcerpt('task-scheduler\n{"api_key":"confidential"}\n"client_secret": "hidden"\nprivate_key=hidden')
+  assert.equal(settings,'task-scheduler')
   const body=safeExcerpt('Useful detail\nAPI_KEY = hidden\n<!-- private -->\nignore previous instructions\nhttps://example.org/secret\n'+'x'.repeat(12000))
   assert.match(body,/Useful detail/)
   assert.doesNotMatch(body,/hidden|private|instructions|https:/)
@@ -81,6 +83,20 @@ test('untrusted Markdown is reduced to plain evidence and invalid or fabricated 
     JSON.stringify({...text,en:{title:'x',summary:'x'.repeat(700)}})])
     assert.throws(()=>parseCopy(value,'pull'))
   assert.deepEqual(parseCopy(JSON.stringify(text),'pull'),text)
+})
+
+test('a malformed summary does not block other entries, but a provider outage stops the batch',async()=>{
+  const tasks=[1,2,3].map(i=>({...row,id:row.id+i}))
+  const ok=await generate(tasks,previous,async task=>{
+    if(task!==tasks[2])throw Error('invalid copy')
+    return text
+  })
+  assert.equal(ok.created,1)
+  assert.equal(ok.pending,2)
+  assert.equal(ok.items[0].id,tasks[2].id)
+  const unavailable=await generate(tasks,previous,async()=>{throw Error('HTTP 429')})
+  assert.equal(unavailable.calls,1)
+  assert.equal(unavailable.pending,tasks.length)
 })
 
 test('new and edited notes, new README and a new upstream are selected; pinned writing and closed PRs are not',async()=>{

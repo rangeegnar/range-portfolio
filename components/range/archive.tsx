@@ -3,8 +3,8 @@ import { useLocale } from './locale'
 import { ChevronDown, Search, X } from 'lucide-react'
 import type { Note } from '../../lib/range/data'
 import type { VisiblePull as Pull } from '../../lib/range/visibility'
-import { cleanPull, repoName } from './content'
-import { pullCopy } from '../../lib/range/annotations'
+import { cleanPull, pullSummary, repoName } from './content'
+import { ArchiveTitle, Journal } from './journal'
 import { RepositoryLogo } from './repository-logo'
 import { findNotes, findPulls, topicEnglish, topicKey, type State } from './filters'
 import { useFilters } from './use-filters'
@@ -47,12 +47,15 @@ function Count({count, noun, active, reset}: {count: number; noun: string; activ
 }
 
 function NoteRow({row, sample = false}: {row: ReturnType<typeof indexNote>; sample?: boolean}) {
-  const {t} = useLocale()
+  const {t, href} = useLocale()
   const Title = sample ? 'h3' : 'h2'
   return <article className="archive-row">
-    {row.day ? <time dateTime={row.day} title={t('更新于 ','Updated ') + row.day}>{row.day}</time> : <span className="undated">—</span>}
     <div>
-      <Title><a data-note={row.path} href={row.url} target="_blank" rel="noopener noreferrer">{row.title}{row.translation ? t('（译文）',' (Chinese translation)') : ''}</a></Title>
+      <div className="note-line"><Title><a data-note={row.path} href={row.url} target="_blank" rel="noopener noreferrer">{row.title}{row.translation ? t('（译文）',' (Chinese translation)') : ''}</a></Title>
+        {sample && <a className="topic-link" href={href('/notes?topic='+encodeURIComponent(topicKey(row.topic)))}>
+          {t(row.topic,topicEnglish(row.topic))}
+        </a>}
+      </div>
       {row.description && <p>{row.description}</p>}
     </div>
   </article>
@@ -61,12 +64,13 @@ function NoteRow({row, sample = false}: {row: ReturnType<typeof indexNote>; samp
 export function NoteSample({items}: {items: Note[]}) {
   const {lang, t} = useLocale()
   if (!items.length) return null
-  // The index puts selected study notes before translations. Missing notes drop out rather than leaving old links.
+  const rows=items.map(item=>indexNote(item,lang)).sort((a,b)=>
+    Number(a.translation)-Number(b.translation)||(b.day||'9999').localeCompare(a.day||'9999')).slice(0,3)
   return <section className="paper-section note-sample">
     <Heading more={{path:'/notes', label:t('全部 ' + items.length + ' 篇','All ' + items.length + (items.length === 1 ? ' note' : ' notes'))}}>
       {t('技术笔记','Technical notes')}
     </Heading>
-    {items.slice(0, 3).map(item => <NoteRow key={item.path} row={indexNote(item,lang)} sample/>)}
+    <Journal items={rows} day={row=>row.day}>{row=><NoteRow key={row.path} row={row} sample/>}</Journal>
   </section>
 }
 
@@ -83,7 +87,7 @@ export function Notes({items}: {items: Note[]}) {
   const found = rows.filter(row => wanted(row, tab))
     .sort((a, b) => (b.day || '9999').localeCompare(a.day || '9999'))
   return <section className="archive">
-    <h1>{t('技术笔记','Technical notes')}</h1>
+    <ArchiveTitle>{t('技术笔记','Technical notes')}</ArchiveTitle>
     <div className="tools">
       <Find id="find-note" hint={t('搜索标题、摘要或主题','Search titles, summaries or topics')}
         query={filters.q} change={q => change({q})}/>
@@ -104,7 +108,7 @@ export function Notes({items}: {items: Note[]}) {
       </button>)}
     </div>
     <Count count={found.length} noun={t('篇文章','note')} active={tab !== all || !!filters.q} reset={reset}/>
-    {found.map(row => <NoteRow key={row.path} row={row}/> )}
+    <Journal items={found} day={row=>row.day}>{row=><NoteRow key={row.path} row={row}/>}</Journal>
   </section>
 }
 
@@ -120,7 +124,7 @@ export function Contributions({items}: {items: Pull[]}) {
   const wanted = (p: Pull, state: State) => state === 'all' || p.status === state
   const found = candidates.filter(p => wanted(p, tab))
   return <section className="archive pr-list">
-    <h1>{t('开源贡献','Open source contributions')}</h1>
+    <ArchiveTitle>{t('开源贡献','Open source contributions')}</ArchiveTitle>
     <div className="tools">
       <Find id="find-pr" hint={t('搜索改动、仓库或 PR 编号','Search by change, repository or PR number')}
         query={query} change={q => change({q})}/>
@@ -140,21 +144,20 @@ export function Contributions({items}: {items: Pull[]}) {
     </div>
     <Count count={found.length} noun={t('个 PR','PR')} active={tab !== 'all' || !!query || !!repo}
       reset={reset}/>
-    {found.map(p => <article key={p.url} className="archive-row">
-      <time dateTime={p.date}>{p.date}</time>
+    <Journal items={found} day={p=>p.date}>{p => <article key={p.url} className="archive-row">
       <div>
         <h2><a href={p.url} data-pr={p.number} data-repo={p.repo} data-status={p.status} title={p.title}
           target="_blank" rel="noopener noreferrer">{cleanPull(p,lang)}</a></h2>
-        {pullCopy(p) && <p className="pr-abstract">{pullCopy(p)?.[lang].summary}</p>}
+        {pullSummary(p,lang) && <p className="pr-abstract">{pullSummary(p,lang)}</p>}
         <div className="record-info">
           <a className="repo-link" href={'https://github.com/' + p.repo} target="_blank" rel="noopener noreferrer">
             <RepositoryLogo repo={p.repo} compact/>
           </a>
           <a className="pr-number" href={p.url} target="_blank" rel="noopener noreferrer"
             aria-label={repoName(p.repo) + ' #' + p.number}>#{p.number}</a>
+          <PullStatus pull={p}/>
         </div>
       </div>
-      <PullStatus pull={p}/>
-    </article>)}
+    </article>}</Journal>
   </section>
 }

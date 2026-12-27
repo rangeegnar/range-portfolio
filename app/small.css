@@ -68,7 +68,8 @@
   .entry + .entry { margin-top: 24px; padding-top: 20px; }
   .tools { gap: 9px; margin-top: 17px; }
   .repo-filter { width: 164px; }
-  .archive-row { gap: 12px; }
+  .date-group { grid-template-columns: 96px minmax(0,1fr); gap: 10px; }
+  .date-rail time { font-size: 14px; }
   .references { column-gap: 14px; }
 }
 @media (max-width: 590px) {
@@ -104,27 +105,36 @@
   .k8s { width: 32px; }
   .sandbox, .kubernetes { font-size: 19px; }
   .entry p { margin-top: 7px; }
-  .archive-row { grid-template-columns: 1fr; gap: 3px; padding-block: 16px; }
-  .archive-row time { padding: 0; font-size: 13px; }
+  .archive-title { align-items: center; }
+  .view-switch { font-size: 14px; min-height: 36px; }
+  .date-group { display: block; }
+  .journal, .note-sample .journal { --pad: 15px; }
+  .date-rail { padding-top: 15px; }
+  .date-rail:empty { display: none; }
+  .date-rail:not(:empty) + .date-entries .archive-row:first-child { padding-top: 6px; }
+  .archive-row p { font-size: 15.5px; }
+  .topic-link { font-size: 14px; }
+  .date-rail time { color: var(--link); }
   .archive-row :is(h2, h3) { font-size: 17px; }
-  .undated { display: none; }
   .categories { gap: 0 15px; margin-top: 9px; }
   .categories button { padding: 7px 0 6px; gap: 4px; }
   .categories .count { font-size: 13px; }
   .pr-list .categories { justify-content: flex-start; gap: 4px 16px; }
   .pr-list .categories button { font-size: 14px; gap: 4px; }
   .pr-list .categories .octicon { width: 15px; height: 15px; }
-  .pr-list .archive-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 15px; }
-  .pr-list .archive-row time { padding: 0; }
-  .pr-list .archive-row > div { grid-column: 1 / -1; grid-row: 2; }
   .pr-list .archive-row h2 { font-size: 17px; }
-  .pr-list .pull-status { grid-area: 1 / 2; padding: 0; gap: 4px; font-size: 14px; }
+  .pr-list .pull-status { gap: 4px; font-size: 14px; }
   .pr-list .record-info { margin-top: 5px; font-size: 14px; }
   .tools { flex-wrap: wrap; }
   .search-field { flex-basis: 100%; }
   .repo-filter { flex: 1; height: 42px; }
   .found { font-size: 14px; }
   .archive:not(.pr-list) .tools { margin-bottom: 6px; }
+}
+@media (max-width: 430px) {
+  :lang(en) .view-switch span { display: none; }
+  :lang(en) .view-switch { justify-content: center; width: 40px; min-height: 40px; }
+  :lang(en) .view-switch svg { width: 20px; height: 20px; }
 }
 @media (max-width: 359px) {
   .language-toggle .full-label { display: none; }

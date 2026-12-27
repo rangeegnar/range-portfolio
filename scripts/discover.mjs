@@ -9,9 +9,7 @@ const api='https://api.github.com'
 const published='https://rangeegnar.github.io/range-portfolio/range-digest.json'
 const revisions=JSON.parse(await readFile(new URL('../lib/range/revisions.json',import.meta.url),'utf8'))
 // Preserve hand-written introductions. New PRs in those same repositories are still eligible.
-const manual=new Set(['bytedance/deer-flow#9216','bytedance/deer-flow#9256',
-  'opensandbox-group/OpenSandbox#3713','opensandbox-group/OpenSandbox#3826',
-  'kubernetes/kubernetes#145270','sgl-project/sglang#61863'])
+const manual=new Set(Object.keys(JSON.parse(await readFile(new URL('../lib/range/stories.json',import.meta.url),'utf8'))))
 const bespoke=new Set(['suite','rangecode','great-skills','english-study','llm-campus-token-flash-sale-platforms','range-portfolio'])
 
 export async function getPrevious(send=fetch){

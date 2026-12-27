@@ -42,15 +42,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Summarize changed entries
         id: copy
-        run: node --use-system-ca --dns-result-order=ipv4first scripts/publish-copy.mjs
+        run: node scripts/publish-copy.mjs
         env:
           ECNU_API_KEY: ${{ secrets.ECNU_API_KEY }}
-      - name: Check provider connectivity without credentials
-        if: steps.copy.outputs.unavailable == 'true'
-        run: |
-          curl --silent --show-error --max-time 20 --output /dev/null --write-out 'Service HTTPS: %{http_code}, content: %{content_type}, certificate: %{ssl_verify_result}\n' \
-            --request POST --header 'Content-Type: application/json' --data '{"model":"ecnu-plus","messages":[]}' \
-            'https://chat.ecnu.edu.cn/open/api/v1/chat/completions' || true
       - name: Render public pages
         if: steps.copy.outputs.deploy == 'true'
         run: npm run build:pages

@@ -1,5 +1,6 @@
 import type {Pull} from '../../lib/range/data'
 import {pullCopy} from '../../lib/range/annotations'
+import stories from '../../lib/range/stories.json'
 import type {Language} from './routes'
 
 export const deer = 'bytedance/deer-flow'
@@ -11,6 +12,20 @@ const names: Record<string, string> = {
   'ray-project/ray': 'Ray',
 }
 export const repoName = (key: string) => names[key.toLowerCase()] || key.split('/')[1] || key
+
+const writing: Record<string,Record<Language,string>> = stories
+export function pullSummary(p:Pull,lang:Language) {
+  if (p.status === 'closed') return ''
+  return writing[p.repo+'#'+p.number]?.[lang] || pullCopy(p)?.[lang].summary || ''
+}
+
+// Keep the author's chosen lead, then surface recent work without repeating it.
+export function highlights(prs:Pull[],lang:Language,short:boolean) {
+  const chosen = Object.keys(writing).find(id=>prs.some(p=>p.repo+'#'+p.number===id))
+  const items = prs.map(p=>({id:p.repo+'#'+p.number,text:pullSummary(p,lang)})).filter(p=>p.text)
+  const lead = items.find(p=>p.id===chosen)
+  return (lead ? [lead,...items.filter(p=>p!==lead)] : items).slice(0,short?1:2)
+}
 
 const summaries:Record<string,string>={
   'bytedance/deer-flow#9256':'用 Tab 把下一句建议填入草稿，发送前仍可编辑',

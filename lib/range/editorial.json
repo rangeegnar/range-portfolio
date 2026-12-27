@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "hash": "ebbb83e09547a985e319a5a7752156d9fa56f1ae42086a745939df73b222a8bd",
+  "hash": "6c030aa55eb94e15bd13b0371e0de264d7e36b7214d1edf1e87bd698d1ae1475",
   "items": [
+    {
+      "id": "pull:bytedance/deer-flow#9388",
+      "rev": "9c2a58e3cb557022050c17b4797b94678f2fc5b52abad976a2d753da91fcbd33",
+      "source": "feat(runtime): support Redis Cluster in RedisStreamBridge",
+      "day": "2026-12-23",
+      "zh": {
+        "title": "RedisStreamBridge 支持 Redis Cluster",
+        "summary": "我用哈希标签把同一次运行的事件流和租约键放在同一个 Redis 哈希槽里，让脚本可以一次完成租约检查和事件写入。"
+      },
+      "en": {
+        "title": "Redis Cluster support for RedisStreamBridge",
+        "summary": "I used a per-run hash tag to put the stream and lease keys in the same Redis Cluster slot, so a single script can check the lease and append the event."
+      }
+    },
     {
       "id": "pull:opensandbox-group/OpenSandbox#3859",
       "rev": "84d8ecb4c7522e9b7349f3e9615f1285c14a4f99d77c7fac0606e0c60a180c38",
