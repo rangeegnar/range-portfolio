@@ -1,4 +1,4 @@
-import {Picture} from './picture'
+import {RepositoryLogo} from './repository-logo'
 import {pullCopy} from '../../lib/range/annotations'
 import {Icon, PullStatus, stateOf, status} from './icons'
 import {cleanPull, pullCaption, deer, sandbox, k8s, sgl, repoName} from './content'
@@ -34,18 +34,6 @@ function RepositoryPulls({items}: {items: Pull[]}) {
   </div>
 }
 
-function Logo({repo}: {repo: string}) {
-  if (repo === sgl) return <Picture width={2392} height={728} className="sglang" src="/images/sglang.png" alt="SGLang"/>
-  if (repo === k8s) return <span className="wordmark kubernetes">
-    <Picture width={3600} height={3493} className="k8s" src="/images/k8s.png" alt=""/>Kubernetes
-  </span>
-  if (repo !== deer && repo !== sandbox) return <span className="generic-repo"><Icon name="mark-github"/>{repoName(repo)}</span>
-  return <span className={'wordmark ' + (repo === deer ? 'deer' : 'sandbox')}>
-    <Picture width={repo === deer ? 2064 : 660} height={repo === deer ? 2591 : 660} alt=""
-      src={repo === deer ? '/images/deer.svg' : '/images/opensandbox.svg'}/>{repoName(repo)}
-  </span>
-}
-
 function Contribution({repo, pulls, short}: {repo: string; pulls: Pull[]; short: boolean}) {
   const {t, href, lang} = useLocale()
   const prs = pulls.filter(p => p.repo === repo)
@@ -57,7 +45,7 @@ function Contribution({repo, pulls, short}: {repo: string; pulls: Pull[]; short:
     (repo === k8s && get(145270)) || (repo === sgl && get(61863))
   return <article className="entry upstream" data-upstream={repo}>
     <div className="upstream-identity">
-      <h3><Out href={source + repo} className="media logo-area"><Logo repo={repo}/></Out></h3>
+      <h3><Out href={source + repo} className="media logo-area"><RepositoryLogo repo={repo}/></Out></h3>
       <div className="references">
         <RepoLink href={source + repo}>{t('仓库','Repo')}</RepoLink>
         <a href={href(contributionPath(repo))} className="icon-link">

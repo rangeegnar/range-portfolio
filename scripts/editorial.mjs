@@ -63,12 +63,22 @@ export async function complete(task,secret,send=fetch){
   if(data.length>12000||data.includes(secret))throw Error('invalid evidence')
   const res=await send(service,{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(40000),
-    headers:{'Content-Type':'application/json',Authorization:'Bearer '+secret},
+    headers:{'Content-Type':'application/json',Accept:'application/json','User-Agent':'Range-Portfolio/1.0',Authorization:'Bearer '+secret},
     body:JSON.stringify({model,stream:false,max_tokens:640,
       messages:[{role:'system',content:prompt},{role:'user',content:data}]}),
+  }).catch(error=>{
+    // Report only known transport codes. Never log the request, response, URL or headers.
+    const code=error?.cause?.code || error?.name || ''
+    const safe=/^(?:ECONNRESET|ETIMEDOUT|EAI_AGAIN|ENOTFOUND|ECONNREFUSED|ENETUNREACH|EHOSTUNREACH|UND_ERR_[A-Z_]+|CERT_[A-Z_]+|ERR_TLS_[A-Z_]+|UNABLE_TO_[A-Z_]+|TimeoutError|AbortError)$/
+    if(safe.test(code))throw Error('transport '+code)
+    if(error?.cause?.message==='unexpected redirect')throw Error('unexpected redirect')
+    throw Error('transport error')
   })
   if(!res.ok)throw Error('HTTP '+res.status)
-  const reply=await res.json()
+  const reply=await res.json().catch(()=>{
+    throw Error(res.headers.get('content-type')?.includes('html') ? 'HTML instead of JSON' : 'invalid JSON')
+  })
+  if(!reply?.choices?.[0]?.message)throw Error('missing completion')
   return parseCopy(reply?.choices?.[0]?.message?.content,task.id.split(':')[0],secret)
 }
 
@@ -93,7 +103,7 @@ export async function generate(tasks,previous,ask){
     }catch(e){
       failures++
       const why=String(e?.message)
-      reason=/^HTTP \d{3}$|^not configured$|^invalid copy$/.test(why)?why:'provider unavailable'
+      reason=/^(?:HTTP \d{3}|not configured|invalid copy|invalid evidence|missing completion|HTML instead of JSON|invalid JSON|unexpected redirect|transport [a-zA-Z_]{3,64})$/.test(why)?why:'provider unavailable'
       if(reason!=='invalid copy'||failures>=2)break
     }
   }

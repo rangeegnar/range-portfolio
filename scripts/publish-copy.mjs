@@ -24,4 +24,4 @@ if(deploy){
     await writeFile(new URL('../lib/range/'+target+'.json',import.meta.url),json)
   }
 }
-await appendFile(GITHUB_OUTPUT,'deploy='+deploy+'\n')
+await appendFile(GITHUB_OUTPUT,'deploy='+deploy+'\nunavailable='+(failures>0)+'\n')

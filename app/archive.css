@@ -65,5 +65,11 @@
 .pr-list .record-info a:hover { color: var(--link); text-decoration: underline; }
 .pr-list .record-info .pr-number { color: var(--link); font-weight: 400; font-variant-numeric: tabular-nums; }
 .pr-list .record-info a { font-weight: 550; }
+.pr-list .repo-link { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; }
+.repo-link .wordmark.repo-compact { display: inline-flex; gap: 6px; font: inherit; color: inherit; letter-spacing: normal; }
+.repo-link .repo-compact :is(img, .octicon) { width: 17px; height: 17px; flex: none; }
+.repo-link .repo-compact .repo-avatar { border-radius: 4px; }
+.repo-link .repo-compact.sglang { width: 64px; }
+[data-theme="dark"] .repo-link .repo-compact.sglang { width: 70px; padding: 3px 5px; }
 .pr-list .archive-row:has(h2 a:hover) .pr-number { text-decoration: underline; }
 .empty { margin-top: 30px; font-size: 16px; color: var(--muted); }

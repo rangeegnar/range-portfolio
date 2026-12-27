@@ -49,6 +49,8 @@ GitHub Pages 先显示构建时的公开快照。首次访问时，浏览器匿�
 
 ## 代码与素材
 
+开源贡献优先使用已配置的项目标志。没有配置或加载失败时，使用上游仓库拥有者的 GitHub 头像（例如 Ray 使用 ray-project）。头像不一定是项目本身的商标，若无法加载则显示 GitHub 图标。新仓库由公开 PR 发现，不会因配置了名称或标志而凭空出现。
+
 - [页面组件](components/range) · [配色与排版](app/globals.css) · [移动端](app/small.css)
 - [公开数据来源](lib/range/github.ts) · [浏览器缓存](lib/range/browser.ts) · [同步规则](lib/range/sync.ts) · [PR 展示规则](lib/range/visibility.ts)
 - [项目截图、头像、标志与字体来源](SOURCES.md)

@@ -1,1 +1,20 @@
-{"version":1,"hash":"","items":[]}
+{
+  "version": 1,
+  "hash": "ebbb83e09547a985e319a5a7752156d9fa56f1ae42086a745939df73b222a8bd",
+  "items": [
+    {
+      "id": "pull:opensandbox-group/OpenSandbox#3859",
+      "rev": "84d8ecb4c7522e9b7349f3e9615f1285c14a4f99d77c7fac0606e0c60a180c38",
+      "source": "perf(execd): reuse reverse-proxy response buffers for streamed requests",
+      "day": "2026-12-26",
+      "zh": {
+        "title": "execd 反向代理缓冲区复用",
+        "summary": "我在 execd 的反向代理中间件中引入 sync.Pool 共享 32 KiB 响应缓冲区，避免每次请求都分配新缓冲区。"
+      },
+      "en": {
+        "title": "Reuse reverse-proxy response buffers in execd",
+        "summary": "I introduced a sync.Pool for 32 KiB response copy buffers in the execd reverse-proxy middleware, so each request borrows a buffer instead of allocating a new one."
+      }
+    }
+  ]
+}

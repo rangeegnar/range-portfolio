@@ -5,6 +5,7 @@ import type { Note } from '../../lib/range/data'
 import type { VisiblePull as Pull } from '../../lib/range/visibility'
 import { cleanPull, repoName } from './content'
 import { pullCopy } from '../../lib/range/annotations'
+import { RepositoryLogo } from './repository-logo'
 import { findNotes, findPulls, topicEnglish, topicKey, type State } from './filters'
 import { useFilters } from './use-filters'
 import { indexNote } from './note-index'
@@ -146,7 +147,9 @@ export function Contributions({items}: {items: Pull[]}) {
           target="_blank" rel="noopener noreferrer">{cleanPull(p,lang)}</a></h2>
         {pullCopy(p) && <p className="pr-abstract">{pullCopy(p)?.[lang].summary}</p>}
         <div className="record-info">
-          <a href={'https://github.com/' + p.repo} target="_blank" rel="noopener noreferrer">{repoName(p.repo)}</a>
+          <a className="repo-link" href={'https://github.com/' + p.repo} target="_blank" rel="noopener noreferrer">
+            <RepositoryLogo repo={p.repo} compact/>
+          </a>
           <a className="pr-number" href={p.url} target="_blank" rel="noopener noreferrer"
             aria-label={repoName(p.repo) + ' #' + p.number}>#{p.number}</a>
         </div>

@@ -65,6 +65,8 @@ test('provider request is a bounded, non-streaming POST to ECNU; raw errors and 
   assert.deepEqual(await complete(row,'test-only',send),text)
   assert.equal(n,1)
   await assert.rejects(complete(row,'test-only',async()=>new Response('sensitive text',{status:429})),/^Error: HTTP 429$/)
+  await assert.rejects(complete(row,'test-only',async()=>new Response('private text',{headers:{'content-type':'text/html'}})),/^Error: HTML instead of JSON$/)
+  await assert.rejects(complete(row,'test-only',async()=>{throw Object.assign(Error('private text'),{cause:{code:'ENETUNREACH'}})}),/^Error: transport ENETUNREACH$/)
   await assert.rejects(complete(row,'test-only',async()=>Response.json({choices:[{message:{content:JSON.stringify(text).replace('queue','test-only')}}]})),/invalid/)
 })
 

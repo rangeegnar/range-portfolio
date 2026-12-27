@@ -227,6 +227,10 @@ main { min-width: 0; overflow-wrap: anywhere; }
 }
 .wordmark { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }
 .wordmark img { flex-shrink: 0; }
+.wordmark .repo-label { min-width: 0; overflow-wrap: anywhere; }
+.wordmark.generic-repo { line-height: 1.19; }
+.repo-avatar { width: 34px; height: 34px; object-fit: contain; border-radius: 7px; background: white; }
+.repo-mark, .wordmark img.k8s { object-fit: contain; }
 .deer { color: var(--title); font: 650 26px/1 var(--serif); letter-spacing: -.045em; }
 .deer img { width: 34px; }
 .sandbox, .kubernetes { color: var(--title); font: 650 21px/1 var(--serif); letter-spacing: -.02em; }

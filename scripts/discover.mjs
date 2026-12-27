@@ -111,6 +111,10 @@ async function main(){
     return res.json()
   }
   const previous=await getPrevious()
+  // A reviewed bootstrap entry is a fallback, not an override for a newer edition.
+  const initial=JSON.parse(await readFile(new URL('../lib/range/editorial.json',import.meta.url),'utf8'))
+  const present=new Set(previous.items.map(row=>row.id))
+  previous.items.push(...initial.items.filter(row=>!present.has(row.id)))
   const data={}
   // githubSource enumerates owner-only, non-fork public projects and public external PRs.
   const source=githubSource(request)

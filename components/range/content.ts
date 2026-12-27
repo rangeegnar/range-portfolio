@@ -7,9 +7,10 @@ export const sandbox = 'opensandbox-group/OpenSandbox'
 export const k8s = 'kubernetes/kubernetes'
 export const sgl = 'sgl-project/sglang'
 const names: Record<string, string> = {
-  [deer]: 'DeerFlow', [sandbox]: 'OpenSandbox', [k8s]: 'Kubernetes', [sgl]: 'SGLang',
+  [deer]: 'DeerFlow', [sandbox.toLowerCase()]: 'OpenSandbox', [k8s]: 'Kubernetes', [sgl]: 'SGLang',
+  'ray-project/ray': 'Ray',
 }
-export const repoName = (key: string) => names[key] || key.split('/')[1]
+export const repoName = (key: string) => names[key.toLowerCase()] || key.split('/')[1] || key
 
 const summaries:Record<string,string>={
   'bytedance/deer-flow#9256':'用 Tab 把下一句建议填入草稿，发送前仍可编辑',
