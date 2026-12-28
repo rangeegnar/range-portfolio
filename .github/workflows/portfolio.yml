@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '8,23,38,53 * * * *'
 
 permissions: {}
 concurrency:
@@ -13,8 +13,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  cadence:
     if: github.repository == 'rangeegnar/range-portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      due: ${{ steps.clock.outputs.due }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/cadence.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check last successful sync
+        id: clock
+        run: node scripts/cadence.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+  build:
+    needs: cadence
+    if: needs.cadence.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

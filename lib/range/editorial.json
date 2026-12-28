@@ -1,19 +1,117 @@
 {
   "version": 1,
-  "hash": "6c030aa55eb94e15bd13b0371e0de264d7e36b7214d1edf1e87bd698d1ae1475",
+  "hash": "d2852a4e1bb08a80639746048bff61fd781523163714c2d99efdd751eacb734a",
   "items": [
     {
-      "id": "pull:bytedance/deer-flow#9388",
-      "rev": "9c2a58e3cb557022050c17b4797b94678f2fc5b52abad976a2d753da91fcbd33",
-      "source": "feat(runtime): support Redis Cluster in RedisStreamBridge",
-      "day": "2026-12-23",
+      "id": "project:rangeegnar/ecnu-sophia",
+      "rev": "94302c982ed013405516020b3b6ca28eabbebc709167eeb2356befc131876c1f",
+      "source": "华师思辨 Sophia · 基于 WeKnora 的哲学与人文设计知识库 | ECNU student collaboration",
+      "day": "",
       "zh": {
-        "title": "RedisStreamBridge 支持 Redis Cluster",
-        "summary": "我用哈希标签把同一次运行的事件流和租约键放在同一个 Redis 哈希槽里，让脚本可以一次完成租约检查和事件写入。"
+        "title": "ecnu-sophia 设计知识库",
+        "summary": "基于 WeKnora 搭建的学生协作项目，将哲学原典与设计笔记放入知识库，通过语义检索辅助研读与设计讨论。"
       },
       "en": {
-        "title": "Redis Cluster support for RedisStreamBridge",
-        "summary": "I used a per-run hash tag to put the stream and lease keys in the same Redis Cluster slot, so a single script can check the lease and append the event."
+        "title": "ecnu-sophia Design Knowledge Base",
+        "summary": "A student collaboration built on WeKnora that places philosophy texts and design notes into a knowledge base for semantic retrieval and reading discussion."
+      }
+    },
+    {
+      "id": "project:rangeegnar/zhiying",
+      "rev": "fbf106168b7f589ee2816719e47e3ce8ef162660fd8c3cf29343f7e2d004513d",
+      "source": "知映 · Science in Motion｜基于 DeepSeek Harness 的科研影像工作台与插件 · 设计学院研究原型（非官方）",
+      "day": "",
+      "zh": {
+        "title": "知映科研影像工作台",
+        "summary": "一个桌面科研影像工具，以插件架构管理论文转视频、审片清单等流程，论文转视频为首个内置业务。"
+      },
+      "en": {
+        "title": "Zhiying Research Video Workbench",
+        "summary": "A desktop science-video tool using a plugin architecture, with paper-to-video conversion as its first built-in workflow."
+      }
+    },
+    {
+      "id": "pull:bytedance/deer-flow#9063",
+      "rev": "da1089c975d1697f8970c9206daa74f3a0ba350d248055b10b4a92429155c56a",
+      "source": "feat(workspace): show chat and scheduled task status in the sidebar",
+      "day": "2026-12-13",
+      "zh": {
+        "title": "侧栏显示运行与定时状态",
+        "summary": "我在侧栏为每条会话添加执行标记——环形表示进行中、琥珀气泡表示待输入、蓝红点表示完成或失败，定时任务等待时显示灰色时钟，状态随列表接口一起返回，无需逐条打开会话。"
+      },
+      "en": {
+        "title": "Sidebar run-status markers for chats",
+        "summary": "I added per-chat execution markers in the sidebar: a ring for active runs, an amber bubble for pending input, dots for completed or failed runs, and a clock for scheduled tasks waiting to fire, all returned alongside list responses."
+      }
+    },
+    {
+      "id": "pull:bytedance/deer-flow#9282",
+      "rev": "889674086ee7018287db7ab34f792437e1eefb8e23d48663573a8c6eed2361bc",
+      "source": "fix(workspace): wait for follow-up config after successful replies",
+      "day": "2026-12-14",
+      "zh": {
+        "title": "修复追问建议延迟加载竞态",
+        "summary": "我在对话首条回复早于配置请求完成时，保持已完成回复 ID 并在配置到达后一次性请求追问建议，跳过中断或失败轮次，切换会话时丢弃待定工作。"
+      },
+      "en": {
+        "title": "Fix Follow-up Config Load Race",
+        "summary": "I keep the completed reply ID while config loads, request follow-up chips once the response arrives for the current conversation, skip stopped or failed turns, and discard pending work on thread change."
+      }
+    },
+    {
+      "id": "pull:bytedance/deer-flow#9388",
+      "rev": "17f538c89f9f45d82d3483f4b3fa493219b9381c13e8c17bd184285b9fbe11dd",
+      "source": "feat(runtime): support Redis Cluster in RedisStreamBridge",
+      "day": "2026-12-27",
+      "zh": {
+        "title": "RedisStreamBridge 支持 Redis Cluster",
+        "summary": "我在 RedisStreamBridge 中添加了 Redis Cluster 模式，使用异步集群客户端和 per-run hash tag 保证租约、追加与清理的原子性，并以 Lua 脚本在所属主节点上完成重放边界读取与下一批拉取。"
+      },
+      "en": {
+        "title": "Redis Cluster Support in RedisStreamBridge",
+        "summary": "I added an opt-in Redis Cluster mode using an async cluster client with per-run hash tags for atomic operations, and Lua scripts to read replay bounds and fetch the next batch on the owning primary."
+      }
+    },
+    {
+      "id": "pull:opensandbox-group/OpenSandbox#3776",
+      "rev": "18105206bafc5dbfb735d59300593e67822e9d4628ffbb283fb022b24eaaeb22",
+      "source": "test(server): cover shared OSSFS mount cleanup after sandbox expiration on restart",
+      "day": "2026-12-23",
+      "zh": {
+        "title": "补充共享 OSSFS 挂载清理测试",
+        "summary": "我在 test_docker_service.py 中添加了回归测试，验证沙箱过期后共享 OSSFS 挂载仅在最后一个引用删除时才卸载。"
+      },
+      "en": {
+        "title": "Add shared OSSFS mount cleanup test",
+        "summary": "I added a regression test in test_docker_service.py verifying that a shared OSSFS mount stays mounted until the last sandbox reference is deleted."
+      }
+    },
+    {
+      "id": "pull:opensandbox-group/OpenSandbox#3817",
+      "rev": "ce3707eed71c03824a045c7799eabc6201ac296a0b7e425f104e2cf52c931f95",
+      "source": "fix(server): retry sandbox expiration when Docker container lookup times out",
+      "day": "2026-12-23",
+      "zh": {
+        "title": "修复沙箱到期重试遗漏超时异常",
+        "summary": "我在 Docker 容器查询回调中增加了对 requests 超时异常的处理，使超时与 HTTP 500 一样触发 30 秒后重试，而不像 404 那样直接清理容器。"
+      },
+      "en": {
+        "title": "Retry sandbox expiration on Docker timeout",
+        "summary": "I added handling for requests Timeout in the expiration callback so a timeout triggers the same 30-second retry as an HTTP 500, without treating it like a 404 cleanup."
+      }
+    },
+    {
+      "id": "pull:opensandbox-group/OpenSandbox#3818",
+      "rev": "288b96a6eb351fa9ce958347d05f4ee9c74ce23cdce3cdb675ef4d72cda69405",
+      "source": "fix(server): reconcile interrupted Docker egress sidecar pauses",
+      "day": "2026-12-23",
+      "zh": {
+        "title": "修复 Docker 暂停中侧车容器中断恢复",
+        "summary": "我在 Docker 暂停沙箱时若连接在暂停侧车容器前断开导致主容器暂停、侧车仍在运行，新增了按容器 ID 回查并在 ConnectTimeout 时重试一次的逻辑，未确认前阻止重复暂停与恢复。"
+      },
+      "en": {
+        "title": "Reconcile Interrupted Docker Sidecar Pauses",
+        "summary": "I added reconciliation for when Docker pauses the main container but the connection drops before the egress sidecar is paused, retrying once on ConnectTimeout and blocking premature resume until the sidecar is confirmed paused."
       }
     },
     {

@@ -62,6 +62,7 @@
   .section-line { gap: 11px; }
   .section-link { font-size: 14px; }
   .spotlight h3 { font-size: 21px; }
+  .recent-projects { margin-top: 18px; gap: 18px; }
   .paper-section { margin-top: 28px; }
   .section-heading { gap: 11px; font-size: 21px; }
   .spotlight, .entry { margin-top: 13px; }
@@ -73,6 +74,7 @@
   .references { column-gap: 14px; }
 }
 @media (max-width: 590px) {
+  .recent-projects { grid-template-columns: minmax(0, 1fr); }
   nav { gap: clamp(11px, 4vw, 22px); }
   .toolbar { gap: 6px; }
   .language-toggle::after { margin-left: 9px; }

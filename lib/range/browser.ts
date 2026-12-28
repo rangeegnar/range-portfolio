@@ -20,7 +20,8 @@ function validRow(key: Source, row: Record<string, unknown>) {
   const url = 'https://github.com/' + row.repo
   if (key === 'projects') {
     return row.url === url && (row.repo.toLowerCase().startsWith(username + '/') || row.repo.toLowerCase() === extension) &&
-      typeof row.name === 'string' && typeof row.key === 'string' && typeof row.description === 'string'
+      typeof row.name === 'string' && typeof row.key === 'string' && typeof row.description === 'string' &&
+      typeof row.createdAt === 'string' && (!row.createdAt || Number.isFinite(Date.parse(row.createdAt)))
   }
   return Number.isSafeInteger(row.number) && row.url === url + '/pull/' + row.number &&
     typeof row.title === 'string' && typeof row.date === 'string' &&
@@ -73,14 +74,32 @@ export async function refreshInBrowser(initial: Snapshot, signal: AbortSignal, u
   const show = (s: Snapshot) => { if (!signal.aborted) update(s) }
   show(await sync.peek())
   if (signal.aborted) return
-  const refresh = () => sync.refresh()
-  if (navigator.locks) {
+  const check = () => sync.refresh()
+  let busy = false
+  async function refresh() {
+    if (busy || signal.aborted) return
+    busy = true
     try {
-      show(await navigator.locks.request(prefix + 'sync', {signal}, refresh))
-      return
-    } catch {
-      if (signal.aborted) return
+      if (navigator.locks) {
+        try {
+          show(await navigator.locks.request(prefix + 'sync', {signal}, check))
+          return
+        } catch {
+          if (signal.aborted) return
+        }
+      }
+      show(await check())
+    } finally {
+      busy = false
     }
   }
-  show(await refresh())
+  // Reuse the same per-section TTL on return, including a back/forward restore.
+  // No timer or requests while the tab sits in the background.
+  const resume = () => {
+    if (document.visibilityState === 'visible') void refresh().catch(() => {})
+  }
+  window.addEventListener('pageshow', resume, {signal})
+  window.addEventListener('focus', resume, {signal})
+  document.addEventListener('visibilitychange', resume, {signal})
+  await refresh()
 }

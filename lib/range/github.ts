@@ -17,7 +17,7 @@ export function githubSource(send:typeof fetch=fetch):FetchSource{
     }
     if(typeof window==='undefined') headers['User-Agent']='Range-Portfolio/1.0 (+https://github.com/rangeegnar)'
     if(etag)headers['If-None-Match']=etag
-    const r=await send(url,{headers,signal:AbortSignal.timeout(9500),credentials:'omit',referrerPolicy:'no-referrer'})
+    const r=await send(url,{headers,signal:AbortSignal.timeout(9500),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
     if(r.status===403||r.status===429){
       const reset=Number(r.headers.get('x-ratelimit-reset'))*1000 || 0
       const wait=r.headers.get('retry-after')||'0'
@@ -54,11 +54,20 @@ export function githubSource(send:typeof fetch=fetch):FetchSource{
         repos.push(...list)
         if(!res.headers.get('link')?.includes('rel="next"'))break
       }
-      const org=await request(api+'repos/'+extension)
-      if(!nonpublic(org)){
-        const item=await parsed<Repo>(org)
-        if(!item.full_name||typeof item.fork!=='boolean'||typeof item.private!=='boolean') throw new SyncError('unavailable')
-        repos.push(item)
+      try {
+        const org=await request(api+'repos/'+extension)
+        if(!nonpublic(org)){
+          const item=await parsed<Repo>(org)
+          if(!item.full_name||typeof item.fork!=='boolean'||typeof item.private!=='boolean') throw new SyncError('unavailable')
+          repos.push(item)
+        }
+      } catch(error) {
+        // A transient error on this separate lookup must not discard fresh owner
+        // repositories. CI has no fallback and must still reject partial data.
+        const cached=old.data.find(row=>'key' in row && row.repo.toLowerCase()===extension)
+        if(!cached || !('key' in cached))throw error
+        repos.push({full_name:cached.repo,private:false,fork:false,description:cached.description,
+          language:cached.language,archived:cached.archived,created_at:cached.createdAt})
       }
       return {data:projects(repos)}
     }

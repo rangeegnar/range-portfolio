@@ -9,7 +9,7 @@ export const publicPulls = 'https://github.com/search?q=' + encodeURIComponent(p
 
 export type Project = {
   key: string; repo: string; name: string; url: string; language: string
-  description: string; archived: boolean
+  description: string; archived: boolean; createdAt: string
 }
 export type Pull = {
   repo: string; number: number; url: string; title: string; status: 'merged'|'open'|'closed'
@@ -19,12 +19,22 @@ export type Note = {path:string; sha?:string; title:string; topic:string; transl
 export type Data = {projects: Project[]; pulls: Pull[]; notes: Note[]}
 export type Source = keyof Data
 export const sources = ['projects','pulls','notes'] as const
-export type Repo = {full_name:string; private:boolean; fork:boolean; description?:string; language?:string; archived?:boolean}
+export type Repo = {full_name:string; private:boolean; fork:boolean; description?:string; language?:string; archived?:boolean; created_at?:string}
 export type Issue = {html_url:string; number:number; title:string; user?:{login:string}; state:string; draft?:boolean;
   pull_request?:{merged_at?:string|null}; updated_at:string; created_at:string}
 export type BlobRecord = {sha?:string;type:string; path:string; size?:number; mode?:string}
 const featured = ['suite','rangecode','great-skills','english-study','llm-campus-token-flash-sale-platforms']
 const rank = (key:string) => featured.includes(key) ? featured.indexOf(key) : 10
+
+// Keep the full creation time: two releases on the same day may be hours apart.
+// Pushing to an older repository should never displace a new one.
+const group = (p:Project) => p.key==='suite' ? 0 : p.key==='range-portfolio' ? 3 : p.archived ? 2 : 1
+const compareProjects = (a:Project,b:Project) => group(a)-group(b) ||
+  (b.createdAt || '').localeCompare(a.createdAt || '') || rank(a.key)-rank(b.key) || a.name.localeCompare(b.name)
+
+export function recentProjects(list:Project[]) {
+  return list.filter(p=>group(p)===1).sort(compareProjects).slice(0,2)
+}
 
 export function projects(input: Repo[]):Project[] {
   const results = new Map<string,Project>()
@@ -36,9 +46,12 @@ export function projects(input: Repo[]):Project[] {
     if(['range-study',username].includes(name.toLowerCase())) continue
     const key=extension.endsWith('/'+name.toLowerCase()) ? 'suite' : name.toLowerCase()
     if(key==='suite' && results.has(key) && owner.toLowerCase()===username) continue
-    results.set(key,{key,name,repo:full,url:'https://github.com/'+full,description:repo.description?.trim().slice(0,300)||'',language:repo.language||'',archived:!!repo.archived})
+    const timestamp=Date.parse(repo.created_at||'')
+    results.set(key,{key,name,repo:full,url:'https://github.com/'+full,
+      description:repo.description?.trim().slice(0,300)||'',language:repo.language||'',archived:!!repo.archived,
+      createdAt:Number.isFinite(timestamp)?new Date(timestamp).toISOString():''})
   }
-  return [...results.values()].sort((a,b)=>rank(a.key)-rank(b.key)||a.name.localeCompare(b.name))
+  return [...results.values()].sort(compareProjects)
 }
 
 export function pulls(input: Issue[]):Pull[] {

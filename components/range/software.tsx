@@ -1,4 +1,4 @@
-import type {Project} from '../../lib/range/data'
+import {recentProjects, type Project} from '../../lib/range/data'
 import {projectCopy} from '../../lib/range/annotations'
 import {useLocale} from './locale'
 import {Heading, Out, RepoLink} from './elements'
@@ -9,13 +9,19 @@ const registry = 'https://github.com/deer-flow/deer-flow-registry/blob/main/cata
 const release = 'https://pypi.org/project/deerflow-extension-knowledge-suite/0.1.0/'
 const host = 'https://github.com/bytedance/deer-flow/issues/9155#issuecomment-7726603080'
 
-export function KnowledgeFeature({project}: {project: Project}) {
-  const {t, href} = useLocale()
+export function PersonalProjects({projects}: {projects: Project[]}) {
+  const {t, href, lang} = useLocale()
+  const project = projects.find(p => p.key === 'suite')
+  const recent = recentProjects(projects)
+  const count = projects.length
   return <section className="paper-section">
-    <Heading id="personal-projects" more={{path:'/projects#personal-projects', label:t('全部项目','All projects')}}>
+    <Heading id="personal-projects" more={{
+      path:'/projects#personal-projects',
+      label:t('全部 ' + count + ' 个项目', count === 1 ? 'All projects' : 'All ' + count + ' projects'),
+    }}>
       {t('个人项目','Personal projects')}
     </Heading>
-    <div className="spotlight">
+    {project && <article className="spotlight" data-project={project.key}>
       <div>
         <h3><a href={href('/projects#knowledge')}>WeKnora Knowledge Suite</a></h3>
         <p>{t(
@@ -31,7 +37,16 @@ export function KnowledgeFeature({project}: {project: Project}) {
       <figure className="live-figure">
         <Preview photo="wiki"/>
       </figure>
-    </div>
+    </article>}
+    {recent.length > 0 && <div className="recent-projects">
+      {recent.map(item => {
+        const text = projectCopy(item)?.[lang].summary || item.description || item.language
+        return <article key={item.key} data-project={item.key}>
+          <h3><RepoLink href={item.url}>{item.name}</RepoLink></h3>
+          {text && <p>{text}</p>}
+        </article>
+      })}
+    </div>}
   </section>
 }
 

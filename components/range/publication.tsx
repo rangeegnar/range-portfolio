@@ -6,7 +6,7 @@ import {profile, type Project} from '../../lib/range/data'
 import type {VisiblePull as Pull} from '../../lib/range/visibility'
 import {useLocale} from './locale'
 import {Heading, Out, RepoLink} from './elements'
-import {KnowledgeFeature, Software} from './software'
+import {PersonalProjects, Software} from './software'
 
 const source = 'https://github.com/'
 type Collection = {projects: Project[]; pulls: Pull[]}
@@ -70,7 +70,6 @@ function Upstreams({pulls, short = false}: {pulls: Pull[]; short?: boolean}) {
 
 export function Home({projects, pulls}: Collection) {
   const {t, english, href} = useLocale()
-  const knowledge = projects.find(p => p.key === 'suite')
   const rc = projects.find(p => p.key === 'rangecode')
   const gs = projects.find(p => p.key === 'great-skills')
   return <>
@@ -89,7 +88,7 @@ export function Home({projects, pulls}: Collection) {
       </>}
     </section>
     <Upstreams pulls={pulls} short/>
-    {knowledge && <KnowledgeFeature project={knowledge}/>}
+    {projects.length > 0 && <PersonalProjects projects={projects}/>}
   </>
 }
 
